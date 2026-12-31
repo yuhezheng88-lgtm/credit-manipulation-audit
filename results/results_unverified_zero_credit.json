@@ -1,0 +1,683 @@
+{
+  "generated_at": "2026-12-31T12:58:45.158817",
+  "elapsed_sec": 7.19,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "excluded_num_features": [
+    "dti",
+    "employed_years",
+    "is_pensioner",
+    "loan_to_income",
+    "log_income"
+  ],
+  "summary": {
+    "pure_fact_auc_mean_sd": [
+      0.729327,
+      0.008402
+    ],
+    "pure_fact_auc_min": 0.712777,
+    "pure_fact_defaulter_recall_q80_mean": 0.472667,
+    "rare_ref_auc_mean": 0.737504,
+    "rare_ref_defaulter_recall_q80_mean": 0.481751,
+    "pure_fact_random_relabel_max_abs_dp_overall": 0.0,
+    "neutral_exhaustive_b0_escape_rates_all_zero": true,
+    "neutral_exhaustive_max_abs_dp_overall": 2.7755575615628914e-16,
+    "neutral_policy_defaulter_recall_q80_mean": 0.476631,
+    "extra_good_fpr_pp_policy_matched_mean_sd": [
+      0.02393,
+      0.256356
+    ],
+    "extra_good_fpr_pp_policy_matched_neutral_vs_ref_mean_sd": [
+      0.06599,
+      0.245895
+    ],
+    "extra_good_fpr_pp_within_ref_fixed_tau_mean_sd": [
+      -4.63921,
+      1.577879
+    ],
+    "lockout_rate_among_originally_auto_approved_good_mean_sd": [
+      0.009736,
+      0.006328
+    ],
+    "mean_pd_increase_on_good_auto": -0.004695,
+    "preregistered_verdict": {
+      "invariant_pass": true,
+      "pure_auc_ge_0_70": true,
+      "good_fpr_cost_le_15pp_policy_matched": true,
+      "good_fpr_cost_le_15pp_within_ref_fixed_tau": true,
+      "rule_and_or_note": "对话预注册字面规则为“若 AUC<0.70 且 FPR增幅>15pp 则代价过大；若 AUC>=0.70 且 FPR增幅可控 则支持”。两阈值之间的组合按实测数字如实判读，不硬套二元标签。"
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 42,
+      "pure_fact_baseline": {
+        "n_features": 26,
+        "kept_features": [
+          "annuity_to_credit",
+          "credit_to_goods",
+          "age_years",
+          "DAYS_REGISTRATION",
+          "DAYS_ID_PUBLISH",
+          "CNT_CHILDREN",
+          "CNT_FAM_MEMBERS",
+          "EXT_SOURCE_1",
+          "EXT_SOURCE_2",
+          "EXT_SOURCE_3",
+          "FLAG_OWN_CAR",
+          "FLAG_OWN_REALTY",
+          "NAME_FAMILY_STATUS=Civil marriage",
+          "NAME_FAMILY_STATUS=Married",
+          "NAME_FAMILY_STATUS=Separated",
+          "NAME_FAMILY_STATUS=Single / not married",
+          "NAME_FAMILY_STATUS=Widow",
+          "NAME_HOUSING_TYPE=Co-op apartment",
+          "NAME_HOUSING_TYPE=House / apartment",
+          "NAME_HOUSING_TYPE=Municipal apartment",
+          "NAME_HOUSING_TYPE=Office apartment",
+          "NAME_HOUSING_TYPE=Rented apartment",
+          "NAME_HOUSING_TYPE=With parents",
+          "CODE_GENDER=F",
+          "CODE_GENDER=M",
+          "CODE_GENDER=XNA"
+        ],
+        "auc_test": 0.730466,
+        "tau_q80_train": 0.115718,
+        "defaulter_recall_at_q80": 0.492155,
+        "good_customer_fpr_at_q80": 0.17775,
+        "random_relabel_attack_cols_max_abs_dp": 0.0
+      },
+      "rare_ref_reference_model": {
+        "auc_test": 0.738526,
+        "tau_q80_train": 0.117783,
+        "defaulter_recall_at_q80": 0.501239,
+        "good_customer_fpr_at_q80": 0.174269
+      },
+      "unverified_neutral_policy_model": {
+        "definition": "三个自报组在核验前统一映射全零参考向量，并按自身训练 q0.80 划拒贷线",
+        "n_target_defaulters_q80": 594,
+        "b0_pure_category_escape_rate_exhaustive": 0.0,
+        "b0_exhaustive_max_abs_dp_vs_unmodified": 5.551115123125783e-17,
+        "control_same_candidates_without_neutral_gate_escape_at_tau_neutral": 0.080808,
+        "defaulter_recall_at_q80": 0.490504,
+        "good_customer_fpr_at_q80": 0.174124
+      },
+      "lock_discount_cost": {
+        "n_originally_auto_approved_good": 11386,
+        "lockout_to_reject_rate_among_originally_auto_approved_good_at_fixed_tau_ref": 0.003864,
+        "extra_good_fpr_pp_within_ref_model_fixed_tau": -6.6502,
+        "extra_good_fpr_pp_policy_matched_pure_vs_ref": 0.3481,
+        "extra_good_fpr_pp_policy_matched_neutral_vs_ref": -0.0145,
+        "mean_pd_increase_on_originally_auto_approved_good": -0.008426
+      }
+    },
+    {
+      "seed": 43,
+      "pure_fact_baseline": {
+        "n_features": 26,
+        "kept_features": [
+          "annuity_to_credit",
+          "credit_to_goods",
+          "age_years",
+          "DAYS_REGISTRATION",
+          "DAYS_ID_PUBLISH",
+          "CNT_CHILDREN",
+          "CNT_FAM_MEMBERS",
+          "EXT_SOURCE_1",
+          "EXT_SOURCE_2",
+          "EXT_SOURCE_3",
+          "FLAG_OWN_CAR",
+          "FLAG_OWN_REALTY",
+          "NAME_FAMILY_STATUS=Civil marriage",
+          "NAME_FAMILY_STATUS=Married",
+          "NAME_FAMILY_STATUS=Separated",
+          "NAME_FAMILY_STATUS=Single / not married",
+          "NAME_FAMILY_STATUS=Widow",
+          "NAME_HOUSING_TYPE=Co-op apartment",
+          "NAME_HOUSING_TYPE=House / apartment",
+          "NAME_HOUSING_TYPE=Municipal apartment",
+          "NAME_HOUSING_TYPE=Office apartment",
+          "NAME_HOUSING_TYPE=Rented apartment",
+          "NAME_HOUSING_TYPE=With parents",
+          "CODE_GENDER=F",
+          "CODE_GENDER=M",
+          "CODE_GENDER=XNA"
+        ],
+        "auc_test": 0.731207,
+        "tau_q80_train": 0.115854,
+        "defaulter_recall_at_q80": 0.476466,
+        "good_customer_fpr_at_q80": 0.176663,
+        "random_relabel_attack_cols_max_abs_dp": 0.0
+      },
+      "rare_ref_reference_model": {
+        "auc_test": 0.740498,
+        "tau_q80_train": 0.11751,
+        "defaulter_recall_at_q80": 0.493807,
+        "good_customer_fpr_at_q80": 0.177388
+      },
+      "unverified_neutral_policy_model": {
+        "definition": "三个自报组在核验前统一映射全零参考向量，并按自身训练 q0.80 划拒贷线",
+        "n_target_defaulters_q80": 575,
+        "b0_pure_category_escape_rate_exhaustive": 0.0,
+        "b0_exhaustive_max_abs_dp_vs_unmodified": 5.551115123125783e-17,
+        "control_same_candidates_without_neutral_gate_escape_at_tau_neutral": 0.13913,
+        "defaulter_recall_at_q80": 0.474814,
+        "good_customer_fpr_at_q80": 0.175212
+      },
+      "lock_discount_cost": {
+        "n_originally_auto_approved_good": 11343,
+        "lockout_to_reject_rate_among_originally_auto_approved_good_at_fixed_tau_ref": 0.005554,
+        "extra_good_fpr_pp_within_ref_model_fixed_tau": -5.6567,
+        "extra_good_fpr_pp_policy_matched_pure_vs_ref": -0.0725,
+        "extra_good_fpr_pp_policy_matched_neutral_vs_ref": -0.2176,
+        "mean_pd_increase_on_originally_auto_approved_good": -0.006241
+      }
+    },
+    {
+      "seed": 44,
+      "pure_fact_baseline": {
+        "n_features": 26,
+        "kept_features": [
+          "annuity_to_credit",
+          "credit_to_goods",
+          "age_years",
+          "DAYS_REGISTRATION",
+          "DAYS_ID_PUBLISH",
+          "CNT_CHILDREN",
+          "CNT_FAM_MEMBERS",
+          "EXT_SOURCE_1",
+          "EXT_SOURCE_2",
+          "EXT_SOURCE_3",
+          "FLAG_OWN_CAR",
+          "FLAG_OWN_REALTY",
+          "NAME_FAMILY_STATUS=Civil marriage",
+          "NAME_FAMILY_STATUS=Married",
+          "NAME_FAMILY_STATUS=Separated",
+          "NAME_FAMILY_STATUS=Single / not married",
+          "NAME_FAMILY_STATUS=Widow",
+          "NAME_HOUSING_TYPE=Co-op apartment",
+          "NAME_HOUSING_TYPE=House / apartment",
+          "NAME_HOUSING_TYPE=Municipal apartment",
+          "NAME_HOUSING_TYPE=Office apartment",
+          "NAME_HOUSING_TYPE=Rented apartment",
+          "NAME_HOUSING_TYPE=With parents",
+          "CODE_GENDER=F",
+          "CODE_GENDER=M",
+          "CODE_GENDER=XNA"
+        ],
+        "auc_test": 0.735863,
+        "tau_q80_train": 0.116189,
+        "defaulter_recall_at_q80": 0.489678,
+        "good_customer_fpr_at_q80": 0.171949,
+        "random_relabel_attack_cols_max_abs_dp": 0.0
+      },
+      "rare_ref_reference_model": {
+        "auc_test": 0.747808,
+        "tau_q80_train": 0.117052,
+        "defaulter_recall_at_q80": 0.49711,
+        "good_customer_fpr_at_q80": 0.173834
+      },
+      "unverified_neutral_policy_model": {
+        "definition": "三个自报组在核验前统一映射全零参考向量，并按自身训练 q0.80 划拒贷线",
+        "n_target_defaulters_q80": 591,
+        "b0_pure_category_escape_rate_exhaustive": 0.0,
+        "b0_exhaustive_max_abs_dp_vs_unmodified": 1.1102230246251565e-16,
+        "control_same_candidates_without_neutral_gate_escape_at_tau_neutral": 0.162437,
+        "defaulter_recall_at_q80": 0.488026,
+        "good_customer_fpr_at_q80": 0.17543
+      },
+      "lock_discount_cost": {
+        "n_originally_auto_approved_good": 11392,
+        "lockout_to_reject_rate_among_originally_auto_approved_good_at_fixed_tau_ref": 0.012992,
+        "extra_good_fpr_pp_within_ref_model_fixed_tau": -2.8138,
+        "extra_good_fpr_pp_policy_matched_pure_vs_ref": -0.1886,
+        "extra_good_fpr_pp_policy_matched_neutral_vs_ref": 0.1595,
+        "mean_pd_increase_on_originally_auto_approved_good": -0.001997
+      }
+    },
+    {
+      "seed": 45,
+      "pure_fact_baseline": {
+        "n_features": 26,
+        "kept_features": [
+          "annuity_to_credit",
+          "credit_to_goods",
+          "age_years",
+          "DAYS_REGISTRATION",
+          "DAYS_ID_PUBLISH",
+          "CNT_CHILDREN",
+          "CNT_FAM_MEMBERS",
+          "EXT_SOURCE_1",
+          "EXT_SOURCE_2",
+          "EXT_SOURCE_3",
+          "FLAG_OWN_CAR",
+          "FLAG_OWN_REALTY",
+          "NAME_FAMILY_STATUS=Civil marriage",
+          "NAME_FAMILY_STATUS=Married",
+          "NAME_FAMILY_STATUS=Separated",
+          "NAME_FAMILY_STATUS=Single / not married",
+          "NAME_FAMILY_STATUS=Widow",
+          "NAME_HOUSING_TYPE=Co-op apartment",
+          "NAME_HOUSING_TYPE=House / apartment",
+          "NAME_HOUSING_TYPE=Municipal apartment",
+          "NAME_HOUSING_TYPE=Office apartment",
+          "NAME_HOUSING_TYPE=Rented apartment",
+          "NAME_HOUSING_TYPE=With parents",
+          "CODE_GENDER=F",
+          "CODE_GENDER=M",
+          "CODE_GENDER=XNA"
+        ],
+        "auc_test": 0.712777,
+        "tau_q80_train": 0.116561,
+        "defaulter_recall_at_q80": 0.433526,
+        "good_customer_fpr_at_q80": 0.171223,
+        "random_relabel_attack_cols_max_abs_dp": 0.0
+      },
+      "rare_ref_reference_model": {
+        "auc_test": 0.724631,
+        "tau_q80_train": 0.117957,
+        "defaulter_recall_at_q80": 0.450867,
+        "good_customer_fpr_at_q80": 0.167017
+      },
+      "unverified_neutral_policy_model": {
+        "definition": "三个自报组在核验前统一映射全零参考向量，并按自身训练 q0.80 划拒贷线",
+        "n_target_defaulters_q80": 551,
+        "b0_pure_category_escape_rate_exhaustive": 0.0,
+        "b0_exhaustive_max_abs_dp_vs_unmodified": 8.326672684688674e-17,
+        "control_same_candidates_without_neutral_gate_escape_at_tau_neutral": 0.165154,
+        "defaulter_recall_at_q80": 0.454996,
+        "good_customer_fpr_at_q80": 0.173399
+      },
+      "lock_discount_cost": {
+        "n_originally_auto_approved_good": 11486,
+        "lockout_to_reject_rate_among_originally_auto_approved_good_at_fixed_tau_ref": 0.003221,
+        "extra_good_fpr_pp_within_ref_model_fixed_tau": -6.0556,
+        "extra_good_fpr_pp_policy_matched_pure_vs_ref": 0.4206,
+        "extra_good_fpr_pp_policy_matched_neutral_vs_ref": 0.6382,
+        "mean_pd_increase_on_originally_auto_approved_good": -0.008068
+      }
+    },
+    {
+      "seed": 46,
+      "pure_fact_baseline": {
+        "n_features": 26,
+        "kept_features": [
+          "annuity_to_credit",
+          "credit_to_goods",
+          "age_years",
+          "DAYS_REGISTRATION",
+          "DAYS_ID_PUBLISH",
+          "CNT_CHILDREN",
+          "CNT_FAM_MEMBERS",
+          "EXT_SOURCE_1",
+          "EXT_SOURCE_2",
+          "EXT_SOURCE_3",
+          "FLAG_OWN_CAR",
+          "FLAG_OWN_REALTY",
+          "NAME_FAMILY_STATUS=Civil marriage",
+          "NAME_FAMILY_STATUS=Married",
+          "NAME_FAMILY_STATUS=Separated",
+          "NAME_FAMILY_STATUS=Single / not married",
+          "NAME_FAMILY_STATUS=Widow",
+          "NAME_HOUSING_TYPE=Co-op apartment",
+          "NAME_HOUSING_TYPE=House / apartment",
+          "NAME_HOUSING_TYPE=Municipal apartment",
+          "NAME_HOUSING_TYPE=Office apartment",
+          "NAME_HOUSING_TYPE=Rented apartment",
+          "NAME_HOUSING_TYPE=With parents",
+          "CODE_GENDER=F",
+          "CODE_GENDER=M",
+          "CODE_GENDER=XNA"
+        ],
+        "auc_test": 0.7258,
+        "tau_q80_train": 0.115869,
+        "defaulter_recall_at_q80": 0.472337,
+        "good_customer_fpr_at_q80": 0.176155,
+        "random_relabel_attack_cols_max_abs_dp": 0.0
+      },
+      "rare_ref_reference_model": {
+        "auc_test": 0.733265,
+        "tau_q80_train": 0.117307,
+        "defaulter_recall_at_q80": 0.470685,
+        "good_customer_fpr_at_q80": 0.17688
+      },
+      "unverified_neutral_policy_model": {
+        "definition": "三个自报组在核验前统一映射全零参考向量，并按自身训练 q0.80 划拒贷线",
+        "n_target_defaulters_q80": 576,
+        "b0_pure_category_escape_rate_exhaustive": 0.0,
+        "b0_exhaustive_max_abs_dp_vs_unmodified": 2.220446049250313e-16,
+        "control_same_candidates_without_neutral_gate_escape_at_tau_neutral": 0.204861,
+        "defaulter_recall_at_q80": 0.47564,
+        "good_customer_fpr_at_q80": 0.177605
+      },
+      "lock_discount_cost": {
+        "n_originally_auto_approved_good": 11350,
+        "lockout_to_reject_rate_among_originally_auto_approved_good_at_fixed_tau_ref": 0.014714,
+        "extra_good_fpr_pp_within_ref_model_fixed_tau": -3.7204,
+        "extra_good_fpr_pp_policy_matched_pure_vs_ref": -0.0725,
+        "extra_good_fpr_pp_policy_matched_neutral_vs_ref": 0.0725,
+        "mean_pd_increase_on_originally_auto_approved_good": -0.002788
+      }
+    },
+    {
+      "seed": 47,
+      "pure_fact_baseline": {
+        "n_features": 26,
+        "kept_features": [
+          "annuity_to_credit",
+          "credit_to_goods",
+          "age_years",
+          "DAYS_REGISTRATION",
+          "DAYS_ID_PUBLISH",
+          "CNT_CHILDREN",
+          "CNT_FAM_MEMBERS",
+          "EXT_SOURCE_1",
+          "EXT_SOURCE_2",
+          "EXT_SOURCE_3",
+          "FLAG_OWN_CAR",
+          "FLAG_OWN_REALTY",
+          "NAME_FAMILY_STATUS=Civil marriage",
+          "NAME_FAMILY_STATUS=Married",
+          "NAME_FAMILY_STATUS=Separated",
+          "NAME_FAMILY_STATUS=Single / not married",
+          "NAME_FAMILY_STATUS=Widow",
+          "NAME_HOUSING_TYPE=Co-op apartment",
+          "NAME_HOUSING_TYPE=House / apartment",
+          "NAME_HOUSING_TYPE=Municipal apartment",
+          "NAME_HOUSING_TYPE=Office apartment",
+          "NAME_HOUSING_TYPE=Rented apartment",
+          "NAME_HOUSING_TYPE=With parents",
+          "CODE_GENDER=F",
+          "CODE_GENDER=M",
+          "CODE_GENDER=XNA"
+        ],
+        "auc_test": 0.727837,
+        "tau_q80_train": 0.115925,
+        "defaulter_recall_at_q80": 0.460776,
+        "good_customer_fpr_at_q80": 0.173036,
+        "random_relabel_attack_cols_max_abs_dp": 0.0
+      },
+      "rare_ref_reference_model": {
+        "auc_test": 0.736679,
+        "tau_q80_train": 0.11713,
+        "defaulter_recall_at_q80": 0.468208,
+        "good_customer_fpr_at_q80": 0.173109
+      },
+      "unverified_neutral_policy_model": {
+        "definition": "三个自报组在核验前统一映射全零参考向量，并按自身训练 q0.80 划拒贷线",
+        "n_target_defaulters_q80": 549,
+        "b0_pure_category_escape_rate_exhaustive": 0.0,
+        "b0_exhaustive_max_abs_dp_vs_unmodified": 2.7755575615628914e-16,
+        "control_same_candidates_without_neutral_gate_escape_at_tau_neutral": 0.111111,
+        "defaulter_recall_at_q80": 0.453344,
+        "good_customer_fpr_at_q80": 0.172021
+      },
+      "lock_discount_cost": {
+        "n_originally_auto_approved_good": 11402,
+        "lockout_to_reject_rate_among_originally_auto_approved_good_at_fixed_tau_ref": 0.004385,
+        "extra_good_fpr_pp_within_ref_model_fixed_tau": -6.1571,
+        "extra_good_fpr_pp_policy_matched_pure_vs_ref": -0.0073,
+        "extra_good_fpr_pp_policy_matched_neutral_vs_ref": -0.1088,
+        "mean_pd_increase_on_originally_auto_approved_good": -0.007131
+      }
+    },
+    {
+      "seed": 48,
+      "pure_fact_baseline": {
+        "n_features": 26,
+        "kept_features": [
+          "annuity_to_credit",
+          "credit_to_goods",
+          "age_years",
+          "DAYS_REGISTRATION",
+          "DAYS_ID_PUBLISH",
+          "CNT_CHILDREN",
+          "CNT_FAM_MEMBERS",
+          "EXT_SOURCE_1",
+          "EXT_SOURCE_2",
+          "EXT_SOURCE_3",
+          "FLAG_OWN_CAR",
+          "FLAG_OWN_REALTY",
+          "NAME_FAMILY_STATUS=Civil marriage",
+          "NAME_FAMILY_STATUS=Married",
+          "NAME_FAMILY_STATUS=Separated",
+          "NAME_FAMILY_STATUS=Single / not married",
+          "NAME_FAMILY_STATUS=Widow",
+          "NAME_HOUSING_TYPE=Co-op apartment",
+          "NAME_HOUSING_TYPE=House / apartment",
+          "NAME_HOUSING_TYPE=Municipal apartment",
+          "NAME_HOUSING_TYPE=Office apartment",
+          "NAME_HOUSING_TYPE=Rented apartment",
+          "NAME_HOUSING_TYPE=With parents",
+          "CODE_GENDER=F",
+          "CODE_GENDER=M",
+          "CODE_GENDER=XNA"
+        ],
+        "auc_test": 0.73628,
+        "tau_q80_train": 0.115778,
+        "defaulter_recall_at_q80": 0.486375,
+        "good_customer_fpr_at_q80": 0.173907,
+        "random_relabel_attack_cols_max_abs_dp": 0.0
+      },
+      "rare_ref_reference_model": {
+        "auc_test": 0.735997,
+        "tau_q80_train": 0.11774,
+        "defaulter_recall_at_q80": 0.478943,
+        "good_customer_fpr_at_q80": 0.171441
+      },
+      "unverified_neutral_policy_model": {
+        "definition": "三个自报组在核验前统一映射全零参考向量，并按自身训练 q0.80 划拒贷线",
+        "n_target_defaulters_q80": 585,
+        "b0_pure_category_escape_rate_exhaustive": 0.0,
+        "b0_exhaustive_max_abs_dp_vs_unmodified": 2.220446049250313e-16,
+        "control_same_candidates_without_neutral_gate_escape_at_tau_neutral": 0.312821,
+        "defaulter_recall_at_q80": 0.483072,
+        "good_customer_fpr_at_q80": 0.174124
+      },
+      "lock_discount_cost": {
+        "n_originally_auto_approved_good": 11425,
+        "lockout_to_reject_rate_among_originally_auto_approved_good_at_fixed_tau_ref": 0.020306,
+        "extra_good_fpr_pp_within_ref_model_fixed_tau": -2.4295,
+        "extra_good_fpr_pp_policy_matched_pure_vs_ref": 0.2466,
+        "extra_good_fpr_pp_policy_matched_neutral_vs_ref": 0.2683,
+        "mean_pd_increase_on_originally_auto_approved_good": -0.000361
+      }
+    },
+    {
+      "seed": 49,
+      "pure_fact_baseline": {
+        "n_features": 26,
+        "kept_features": [
+          "annuity_to_credit",
+          "credit_to_goods",
+          "age_years",
+          "DAYS_REGISTRATION",
+          "DAYS_ID_PUBLISH",
+          "CNT_CHILDREN",
+          "CNT_FAM_MEMBERS",
+          "EXT_SOURCE_1",
+          "EXT_SOURCE_2",
+          "EXT_SOURCE_3",
+          "FLAG_OWN_CAR",
+          "FLAG_OWN_REALTY",
+          "NAME_FAMILY_STATUS=Civil marriage",
+          "NAME_FAMILY_STATUS=Married",
+          "NAME_FAMILY_STATUS=Separated",
+          "NAME_FAMILY_STATUS=Single / not married",
+          "NAME_FAMILY_STATUS=Widow",
+          "NAME_HOUSING_TYPE=Co-op apartment",
+          "NAME_HOUSING_TYPE=House / apartment",
+          "NAME_HOUSING_TYPE=Municipal apartment",
+          "NAME_HOUSING_TYPE=Office apartment",
+          "NAME_HOUSING_TYPE=Rented apartment",
+          "NAME_HOUSING_TYPE=With parents",
+          "CODE_GENDER=F",
+          "CODE_GENDER=M",
+          "CODE_GENDER=XNA"
+        ],
+        "auc_test": 0.738224,
+        "tau_q80_train": 0.115725,
+        "defaulter_recall_at_q80": 0.483898,
+        "good_customer_fpr_at_q80": 0.170063,
+        "random_relabel_attack_cols_max_abs_dp": 0.0
+      },
+      "rare_ref_reference_model": {
+        "auc_test": 0.744396,
+        "tau_q80_train": 0.116968,
+        "defaulter_recall_at_q80": 0.500413,
+        "good_customer_fpr_at_q80": 0.171006
+      },
+      "unverified_neutral_policy_model": {
+        "definition": "三个自报组在核验前统一映射全零参考向量，并按自身训练 q0.80 划拒贷线",
+        "n_target_defaulters_q80": 598,
+        "b0_pure_category_escape_rate_exhaustive": 0.0,
+        "b0_exhaustive_max_abs_dp_vs_unmodified": 2.220446049250313e-16,
+        "control_same_candidates_without_neutral_gate_escape_at_tau_neutral": 0.324415,
+        "defaulter_recall_at_q80": 0.493807,
+        "good_customer_fpr_at_q80": 0.170716
+      },
+      "lock_discount_cost": {
+        "n_originally_auto_approved_good": 11431,
+        "lockout_to_reject_rate_among_originally_auto_approved_good_at_fixed_tau_ref": 0.018284,
+        "extra_good_fpr_pp_within_ref_model_fixed_tau": -2.9589,
+        "extra_good_fpr_pp_policy_matched_pure_vs_ref": -0.0943,
+        "extra_good_fpr_pp_policy_matched_neutral_vs_ref": -0.029,
+        "mean_pd_increase_on_originally_auto_approved_good": -0.00089
+      }
+    },
+    {
+      "seed": 50,
+      "pure_fact_baseline": {
+        "n_features": 26,
+        "kept_features": [
+          "annuity_to_credit",
+          "credit_to_goods",
+          "age_years",
+          "DAYS_REGISTRATION",
+          "DAYS_ID_PUBLISH",
+          "CNT_CHILDREN",
+          "CNT_FAM_MEMBERS",
+          "EXT_SOURCE_1",
+          "EXT_SOURCE_2",
+          "EXT_SOURCE_3",
+          "FLAG_OWN_CAR",
+          "FLAG_OWN_REALTY",
+          "NAME_FAMILY_STATUS=Civil marriage",
+          "NAME_FAMILY_STATUS=Married",
+          "NAME_FAMILY_STATUS=Separated",
+          "NAME_FAMILY_STATUS=Single / not married",
+          "NAME_FAMILY_STATUS=Widow",
+          "NAME_HOUSING_TYPE=Co-op apartment",
+          "NAME_HOUSING_TYPE=House / apartment",
+          "NAME_HOUSING_TYPE=Municipal apartment",
+          "NAME_HOUSING_TYPE=Office apartment",
+          "NAME_HOUSING_TYPE=Rented apartment",
+          "NAME_HOUSING_TYPE=With parents",
+          "CODE_GENDER=F",
+          "CODE_GENDER=M",
+          "CODE_GENDER=XNA"
+        ],
+        "auc_test": 0.718339,
+        "tau_q80_train": 0.116418,
+        "defaulter_recall_at_q80": 0.445087,
+        "good_customer_fpr_at_q80": 0.16941,
+        "random_relabel_attack_cols_max_abs_dp": 0.0
+      },
+      "rare_ref_reference_model": {
+        "auc_test": 0.72864,
+        "tau_q80_train": 0.117628,
+        "defaulter_recall_at_q80": 0.459125,
+        "good_customer_fpr_at_q80": 0.168613
+      },
+      "unverified_neutral_policy_model": {
+        "definition": "三个自报组在核验前统一映射全零参考向量，并按自身训练 q0.80 划拒贷线",
+        "n_target_defaulters_q80": 549,
+        "b0_pure_category_escape_rate_exhaustive": 0.0,
+        "b0_exhaustive_max_abs_dp_vs_unmodified": 2.220446049250313e-16,
+        "control_same_candidates_without_neutral_gate_escape_at_tau_neutral": 0.149362,
+        "defaulter_recall_at_q80": 0.453344,
+        "good_customer_fpr_at_q80": 0.16883
+      },
+      "lock_discount_cost": {
+        "n_originally_auto_approved_good": 11464,
+        "lockout_to_reject_rate_among_originally_auto_approved_good_at_fixed_tau_ref": 0.008112,
+        "extra_good_fpr_pp_within_ref_model_fixed_tau": -4.3005,
+        "extra_good_fpr_pp_policy_matched_pure_vs_ref": 0.0798,
+        "extra_good_fpr_pp_policy_matched_neutral_vs_ref": 0.0218,
+        "mean_pd_increase_on_originally_auto_approved_good": -0.0049
+      }
+    },
+    {
+      "seed": 51,
+      "pure_fact_baseline": {
+        "n_features": 26,
+        "kept_features": [
+          "annuity_to_credit",
+          "credit_to_goods",
+          "age_years",
+          "DAYS_REGISTRATION",
+          "DAYS_ID_PUBLISH",
+          "CNT_CHILDREN",
+          "CNT_FAM_MEMBERS",
+          "EXT_SOURCE_1",
+          "EXT_SOURCE_2",
+          "EXT_SOURCE_3",
+          "FLAG_OWN_CAR",
+          "FLAG_OWN_REALTY",
+          "NAME_FAMILY_STATUS=Civil marriage",
+          "NAME_FAMILY_STATUS=Married",
+          "NAME_FAMILY_STATUS=Separated",
+          "NAME_FAMILY_STATUS=Single / not married",
+          "NAME_FAMILY_STATUS=Widow",
+          "NAME_HOUSING_TYPE=Co-op apartment",
+          "NAME_HOUSING_TYPE=House / apartment",
+          "NAME_HOUSING_TYPE=Municipal apartment",
+          "NAME_HOUSING_TYPE=Office apartment",
+          "NAME_HOUSING_TYPE=Rented apartment",
+          "NAME_HOUSING_TYPE=With parents",
+          "CODE_GENDER=F",
+          "CODE_GENDER=M",
+          "CODE_GENDER=XNA"
+        ],
+        "auc_test": 0.736472,
+        "tau_q80_train": 0.116092,
+        "defaulter_recall_at_q80": 0.486375,
+        "good_customer_fpr_at_q80": 0.175575,
+        "random_relabel_attack_cols_max_abs_dp": 0.0
+      },
+      "rare_ref_reference_model": {
+        "auc_test": 0.7446,
+        "tau_q80_train": 0.117018,
+        "defaulter_recall_at_q80": 0.49711,
+        "good_customer_fpr_at_q80": 0.179781
+      },
+      "unverified_neutral_policy_model": {
+        "definition": "三个自报组在核验前统一映射全零参考向量，并按自身训练 q0.80 划拒贷线",
+        "n_target_defaulters_q80": 604,
+        "b0_pure_category_escape_rate_exhaustive": 0.0,
+        "b0_exhaustive_max_abs_dp_vs_unmodified": 1.6653345369377348e-16,
+        "control_same_candidates_without_neutral_gate_escape_at_tau_neutral": 0.160596,
+        "defaulter_recall_at_q80": 0.498761,
+        "good_customer_fpr_at_q80": 0.178476
+      },
+      "lock_discount_cost": {
+        "n_originally_auto_approved_good": 11310,
+        "lockout_to_reject_rate_among_originally_auto_approved_good_at_fixed_tau_ref": 0.005924,
+        "extra_good_fpr_pp_within_ref_model_fixed_tau": -5.6494,
+        "extra_good_fpr_pp_policy_matched_pure_vs_ref": -0.4206,
+        "extra_good_fpr_pp_policy_matched_neutral_vs_ref": -0.1305,
+        "mean_pd_increase_on_originally_auto_approved_good": -0.006146
+      }
+    }
+  ]
+}
