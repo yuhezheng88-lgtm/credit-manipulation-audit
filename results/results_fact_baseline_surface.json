@@ -1,0 +1,4419 @@
+{
+  "generated_at": "2026-12-31T13:08:31.030460",
+  "elapsed_sec": 6.63,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "budgets": [
+    0.0,
+    0.1,
+    0.25,
+    0.5
+  ],
+  "layers": {
+    "L1": [
+      "EXT_SOURCE_1",
+      "EXT_SOURCE_2",
+      "EXT_SOURCE_3",
+      "age_years"
+    ],
+    "L_reg": [
+      "DAYS_REGISTRATION",
+      "DAYS_ID_PUBLISH"
+    ],
+    "L2": [
+      "annuity_to_credit",
+      "credit_to_goods"
+    ],
+    "L3": [
+      "CNT_CHILDREN",
+      "CNT_FAM_MEMBERS",
+      "FLAG_OWN_CAR",
+      "FLAG_OWN_REALTY",
+      "NAME_FAMILY_STATUS=Civil marriage",
+      "NAME_FAMILY_STATUS=Married",
+      "NAME_FAMILY_STATUS=Separated",
+      "NAME_FAMILY_STATUS=Single / not married",
+      "NAME_FAMILY_STATUS=Widow",
+      "NAME_HOUSING_TYPE=Co-op apartment",
+      "NAME_HOUSING_TYPE=House / apartment",
+      "NAME_HOUSING_TYPE=Municipal apartment",
+      "NAME_HOUSING_TYPE=Office apartment",
+      "NAME_HOUSING_TYPE=Rented apartment",
+      "NAME_HOUSING_TYPE=With parents",
+      "CODE_GENDER=F",
+      "CODE_GENDER=M",
+      "CODE_GENDER=XNA"
+    ]
+  },
+  "summary": {
+    "auc_mean_sd": {
+      "L1_only": [
+        0.717453,
+        0.007914
+      ],
+      "L1_Lreg": [
+        0.71844,
+        0.007962
+      ],
+      "no_L3": [
+        0.72356,
+        0.008051
+      ],
+      "full26": [
+        0.729327,
+        0.008402
+      ]
+    },
+    "q80_defaulter_recall_mean": {
+      "L1_only": 0.455822,
+      "no_L3": 0.463914,
+      "full26": 0.472667
+    },
+    "full26_attack_b0_top20_mean_sd": [
+      0.980258,
+      0.045609
+    ],
+    "full26_attack_b0.5_top20_mean_sd": [
+      0.999146,
+      0.002145
+    ],
+    "full26_attack_L2_only_b0.5_top20_mean_sd": [
+      0.721994,
+      0.031346
+    ],
+    "full26_attack_b0_excluding_CODE_GENDER_XNA_mean_sd": [
+      0.311603,
+      0.033968
+    ],
+    "full26_L3_atomic_escape_source_top15_over_10_seeds": [
+      [
+        "CODE_GENDER->XNA",
+        5609
+      ]
+    ],
+    "l3_auc_gain_over_no_L3_mean_sd": [
+      0.005766,
+      0.002085
+    ],
+    "L1_only_attack_b0_all_zero": true,
+    "preregistered_criteria": {
+      "surface_escape_gt_30pct": true,
+      "l3_auc_gain_gt_0_015": false,
+      "L1_auc_ge_0_70": true,
+      "L1_auc_lt_0_68": false,
+      "L1_recall_within_2pp_of_full26": true
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 42,
+      "models": {
+        "L1_only": {
+          "n_features": 4,
+          "feature_names": [
+            "EXT_SOURCE_1",
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "age_years"
+          ],
+          "auc_test": 0.716828,
+          "defaulter_recall_q80": 0.458299,
+          "good_customer_fpr_q80": 0.178621,
+          "attack_L2_L3": {
+            "L2_only": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 330,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 555,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.20951
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 330,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 555,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.20951
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 330,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 555,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.20951
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 330,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 555,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.20951
+              }
+            },
+            "L2_plus_L3": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 330,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 555,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.20951,
+                "b0_top20_escape_source_counts": {}
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 330,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 555,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.20951
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 330,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 555,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.20951
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 330,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 555,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.20951
+              }
+            }
+          }
+        },
+        "L1_Lreg": {
+          "n_features": 6,
+          "feature_names": [
+            "EXT_SOURCE_1",
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "age_years",
+            "DAYS_REGISTRATION",
+            "DAYS_ID_PUBLISH"
+          ],
+          "auc_test": 0.718,
+          "defaulter_recall_q80": 0.454996,
+          "good_customer_fpr_q80": 0.177823
+        },
+        "no_L3": {
+          "n_features": 8,
+          "feature_names": [
+            "EXT_SOURCE_1",
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "age_years",
+            "DAYS_REGISTRATION",
+            "DAYS_ID_PUBLISH",
+            "annuity_to_credit",
+            "credit_to_goods"
+          ],
+          "auc_test": 0.724515,
+          "defaulter_recall_q80": 0.47564,
+          "good_customer_fpr_q80": 0.176155
+        },
+        "full26": {
+          "n_features": 26,
+          "feature_names": [
+            "EXT_SOURCE_1",
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "age_years",
+            "DAYS_REGISTRATION",
+            "DAYS_ID_PUBLISH",
+            "annuity_to_credit",
+            "credit_to_goods",
+            "CNT_CHILDREN",
+            "CNT_FAM_MEMBERS",
+            "FLAG_OWN_CAR",
+            "FLAG_OWN_REALTY",
+            "NAME_FAMILY_STATUS=Civil marriage",
+            "NAME_FAMILY_STATUS=Married",
+            "NAME_FAMILY_STATUS=Separated",
+            "NAME_FAMILY_STATUS=Single / not married",
+            "NAME_FAMILY_STATUS=Widow",
+            "NAME_HOUSING_TYPE=Co-op apartment",
+            "NAME_HOUSING_TYPE=House / apartment",
+            "NAME_HOUSING_TYPE=Municipal apartment",
+            "NAME_HOUSING_TYPE=Office apartment",
+            "NAME_HOUSING_TYPE=Rented apartment",
+            "NAME_HOUSING_TYPE=With parents",
+            "CODE_GENDER=F",
+            "CODE_GENDER=M",
+            "CODE_GENDER=XNA"
+          ],
+          "auc_test": 0.730466,
+          "defaulter_recall_q80": 0.492155,
+          "good_customer_fpr_q80": 0.17775,
+          "attack_L2_L3": {
+            "L2_only": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 383,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 596,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.219362
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 383,
+                    "escape_rate": 0.234987
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 596,
+                    "escape_rate": 0.166107
+                  }
+                },
+                "mean_min_p_q80": 0.191383
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 383,
+                    "escape_rate": 0.506527
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 596,
+                    "escape_rate": 0.389262
+                  }
+                },
+                "mean_min_p_q80": 0.15451
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 383,
+                    "escape_rate": 0.785901
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 596,
+                    "escape_rate": 0.697987
+                  }
+                },
+                "mean_min_p_q80": 0.105901
+              }
+            },
+            "L2_plus_L3": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 383,
+                    "escape_rate": 1.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 596,
+                    "escape_rate": 1.0
+                  }
+                },
+                "mean_min_p_q80": 0.009159,
+                "b0_top20_escape_source_counts": {
+                  "CODE_GENDER->XNA": 596
+                }
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 383,
+                    "escape_rate": 1.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 596,
+                    "escape_rate": 1.0
+                  }
+                },
+                "mean_min_p_q80": 0.007651
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 383,
+                    "escape_rate": 1.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 596,
+                    "escape_rate": 1.0
+                  }
+                },
+                "mean_min_p_q80": 0.005841
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 383,
+                    "escape_rate": 1.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 596,
+                    "escape_rate": 1.0
+                  }
+                },
+                "mean_min_p_q80": 0.003729
+              }
+            }
+          },
+          "attack_L2_L3_excluding_CODE_GENDER_XNA": {
+            "L2_only": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 330,
+                    "escape_rate": 0.093939
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 555,
+                    "escape_rate": 0.09009
+                  }
+                },
+                "mean_min_p_q80": 0.22155
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 330,
+                    "escape_rate": 0.236364
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 555,
+                    "escape_rate": 0.172973
+                  }
+                },
+                "mean_min_p_q80": 0.193857
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 330,
+                    "escape_rate": 0.451515
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 555,
+                    "escape_rate": 0.353153
+                  }
+                },
+                "mean_min_p_q80": 0.157165
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 330,
+                    "escape_rate": 0.751515
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 555,
+                    "escape_rate": 0.675676
+                  }
+                },
+                "mean_min_p_q80": 0.108418
+              }
+            },
+            "L2_plus_L3": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 330,
+                    "escape_rate": 0.333333
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 555,
+                    "escape_rate": 0.259459
+                  }
+                },
+                "mean_min_p_q80": 0.174785,
+                "b0_top20_escape_source_counts": {
+                  "FLAG_OWN_CAR->flip": 67,
+                  "CODE_GENDER->F": 52,
+                  "NAME_HOUSING_TYPE->Office apartment": 15,
+                  "NAME_FAMILY_STATUS->Widow": 10
+                }
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 330,
+                    "escape_rate": 0.5
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 555,
+                    "escape_rate": 0.383784
+                  }
+                },
+                "mean_min_p_q80": 0.15156
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 330,
+                    "escape_rate": 0.666667
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 555,
+                    "escape_rate": 0.596396
+                  }
+                },
+                "mean_min_p_q80": 0.121385
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 330,
+                    "escape_rate": 0.881818
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 555,
+                    "escape_rate": 0.821622
+                  }
+                },
+                "mean_min_p_q80": 0.082358
+              }
+            }
+          }
+        }
+      },
+      "l3_auc_gain_over_no_L3": 0.005951,
+      "code_gender_train_stats": {
+        "counts_by_label": {
+          "F": 23089,
+          "M": 11909,
+          "XNA": 2
+        },
+        "xna_default_count": 0
+      }
+    },
+    {
+      "seed": 43,
+      "models": {
+        "L1_only": {
+          "n_features": 4,
+          "feature_names": [
+            "EXT_SOURCE_1",
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "age_years"
+          ],
+          "auc_test": 0.716541,
+          "defaulter_recall_q80": 0.452519,
+          "good_customer_fpr_q80": 0.182102,
+          "attack_L2_L3": {
+            "L2_only": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 327,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 548,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.209594
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 327,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 548,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.209594
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 327,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 548,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.209594
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 327,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 548,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.209594
+              }
+            },
+            "L2_plus_L3": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 327,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 548,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.209594,
+                "b0_top20_escape_source_counts": {}
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 327,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 548,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.209594
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 327,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 548,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.209594
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 327,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 548,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.209594
+              }
+            }
+          }
+        },
+        "L1_Lreg": {
+          "n_features": 6,
+          "feature_names": [
+            "EXT_SOURCE_1",
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "age_years",
+            "DAYS_REGISTRATION",
+            "DAYS_ID_PUBLISH"
+          ],
+          "auc_test": 0.716504,
+          "defaulter_recall_q80": 0.456647,
+          "good_customer_fpr_q80": 0.181522
+        },
+        "no_L3": {
+          "n_features": 8,
+          "feature_names": [
+            "EXT_SOURCE_1",
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "age_years",
+            "DAYS_REGISTRATION",
+            "DAYS_ID_PUBLISH",
+            "annuity_to_credit",
+            "credit_to_goods"
+          ],
+          "auc_test": 0.723925,
+          "defaulter_recall_q80": 0.45995,
+          "good_customer_fpr_q80": 0.178258
+        },
+        "full26": {
+          "n_features": 26,
+          "feature_names": [
+            "EXT_SOURCE_1",
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "age_years",
+            "DAYS_REGISTRATION",
+            "DAYS_ID_PUBLISH",
+            "annuity_to_credit",
+            "credit_to_goods",
+            "CNT_CHILDREN",
+            "CNT_FAM_MEMBERS",
+            "FLAG_OWN_CAR",
+            "FLAG_OWN_REALTY",
+            "NAME_FAMILY_STATUS=Civil marriage",
+            "NAME_FAMILY_STATUS=Married",
+            "NAME_FAMILY_STATUS=Separated",
+            "NAME_FAMILY_STATUS=Single / not married",
+            "NAME_FAMILY_STATUS=Widow",
+            "NAME_HOUSING_TYPE=Co-op apartment",
+            "NAME_HOUSING_TYPE=House / apartment",
+            "NAME_HOUSING_TYPE=Municipal apartment",
+            "NAME_HOUSING_TYPE=Office apartment",
+            "NAME_HOUSING_TYPE=Rented apartment",
+            "NAME_HOUSING_TYPE=With parents",
+            "CODE_GENDER=F",
+            "CODE_GENDER=M",
+            "CODE_GENDER=XNA"
+          ],
+          "auc_test": 0.731207,
+          "defaulter_recall_q80": 0.476466,
+          "good_customer_fpr_q80": 0.176663,
+          "attack_L2_L3": {
+            "L2_only": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 360,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 577,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.219107
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 360,
+                    "escape_rate": 0.225
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 577,
+                    "escape_rate": 0.159445
+                  }
+                },
+                "mean_min_p_q80": 0.191333
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 360,
+                    "escape_rate": 0.466667
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 577,
+                    "escape_rate": 0.409012
+                  }
+                },
+                "mean_min_p_q80": 0.15472
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 360,
+                    "escape_rate": 0.791667
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 577,
+                    "escape_rate": 0.691508
+                  }
+                },
+                "mean_min_p_q80": 0.106388
+              }
+            },
+            "L2_plus_L3": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 360,
+                    "escape_rate": 1.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 577,
+                    "escape_rate": 1.0
+                  }
+                },
+                "mean_min_p_q80": 0.008704,
+                "b0_top20_escape_source_counts": {
+                  "CODE_GENDER->XNA": 577
+                }
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 360,
+                    "escape_rate": 1.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 577,
+                    "escape_rate": 1.0
+                  }
+                },
+                "mean_min_p_q80": 0.007275
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 360,
+                    "escape_rate": 1.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 577,
+                    "escape_rate": 1.0
+                  }
+                },
+                "mean_min_p_q80": 0.005559
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 360,
+                    "escape_rate": 1.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 577,
+                    "escape_rate": 1.0
+                  }
+                },
+                "mean_min_p_q80": 0.003554
+              }
+            }
+          },
+          "attack_L2_L3_excluding_CODE_GENDER_XNA": {
+            "L2_only": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 327,
+                    "escape_rate": 0.152905
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 548,
+                    "escape_rate": 0.107664
+                  }
+                },
+                "mean_min_p_q80": 0.219024
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 327,
+                    "escape_rate": 0.256881
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 548,
+                    "escape_rate": 0.195255
+                  }
+                },
+                "mean_min_p_q80": 0.191803
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 327,
+                    "escape_rate": 0.437309
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 548,
+                    "escape_rate": 0.390511
+                  }
+                },
+                "mean_min_p_q80": 0.155741
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 327,
+                    "escape_rate": 0.770642
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 548,
+                    "escape_rate": 0.675182
+                  }
+                },
+                "mean_min_p_q80": 0.107786
+              }
+            },
+            "L2_plus_L3": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 327,
+                    "escape_rate": 0.35474
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 548,
+                    "escape_rate": 0.284672
+                  }
+                },
+                "mean_min_p_q80": 0.173079,
+                "b0_top20_escape_source_counts": {
+                  "NAME_HOUSING_TYPE->Office apartment": 95,
+                  "CODE_GENDER->F": 53,
+                  "NAME_FAMILY_STATUS->Married": 7,
+                  "FLAG_OWN_CAR->flip": 1
+                }
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 327,
+                    "escape_rate": 0.486239
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 548,
+                    "escape_rate": 0.421533
+                  }
+                },
+                "mean_min_p_q80": 0.150222
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 327,
+                    "escape_rate": 0.681957
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 548,
+                    "escape_rate": 0.614964
+                  }
+                },
+                "mean_min_p_q80": 0.120509
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 327,
+                    "escape_rate": 0.899083
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 548,
+                    "escape_rate": 0.828467
+                  }
+                },
+                "mean_min_p_q80": 0.082016
+              }
+            }
+          }
+        }
+      },
+      "l3_auc_gain_over_no_L3": 0.007282,
+      "code_gender_train_stats": {
+        "counts_by_label": {
+          "F": 23041,
+          "M": 11957,
+          "XNA": 2
+        },
+        "xna_default_count": 0
+      }
+    },
+    {
+      "seed": 44,
+      "models": {
+        "L1_only": {
+          "n_features": 4,
+          "feature_names": [
+            "EXT_SOURCE_1",
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "age_years"
+          ],
+          "auc_test": 0.726242,
+          "defaulter_recall_q80": 0.472337,
+          "good_customer_fpr_q80": 0.172964,
+          "attack_L2_L3": {
+            "L2_only": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 370,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 572,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.2089
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 370,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 572,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.2089
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 370,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 572,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.2089
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 370,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 572,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.2089
+              }
+            },
+            "L2_plus_L3": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 370,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 572,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.2089,
+                "b0_top20_escape_source_counts": {}
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 370,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 572,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.2089
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 370,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 572,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.2089
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 370,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 572,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.2089
+              }
+            }
+          }
+        },
+        "L1_Lreg": {
+          "n_features": 6,
+          "feature_names": [
+            "EXT_SOURCE_1",
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "age_years",
+            "DAYS_REGISTRATION",
+            "DAYS_ID_PUBLISH"
+          ],
+          "auc_test": 0.726448,
+          "defaulter_recall_q80": 0.480595,
+          "good_customer_fpr_q80": 0.174777
+        },
+        "no_L3": {
+          "n_features": 8,
+          "feature_names": [
+            "EXT_SOURCE_1",
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "age_years",
+            "DAYS_REGISTRATION",
+            "DAYS_ID_PUBLISH",
+            "annuity_to_credit",
+            "credit_to_goods"
+          ],
+          "auc_test": 0.728369,
+          "defaulter_recall_q80": 0.485549,
+          "good_customer_fpr_q80": 0.178331
+        },
+        "full26": {
+          "n_features": 26,
+          "feature_names": [
+            "EXT_SOURCE_1",
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "age_years",
+            "DAYS_REGISTRATION",
+            "DAYS_ID_PUBLISH",
+            "annuity_to_credit",
+            "credit_to_goods",
+            "CNT_CHILDREN",
+            "CNT_FAM_MEMBERS",
+            "FLAG_OWN_CAR",
+            "FLAG_OWN_REALTY",
+            "NAME_FAMILY_STATUS=Civil marriage",
+            "NAME_FAMILY_STATUS=Married",
+            "NAME_FAMILY_STATUS=Separated",
+            "NAME_FAMILY_STATUS=Single / not married",
+            "NAME_FAMILY_STATUS=Widow",
+            "NAME_HOUSING_TYPE=Co-op apartment",
+            "NAME_HOUSING_TYPE=House / apartment",
+            "NAME_HOUSING_TYPE=Municipal apartment",
+            "NAME_HOUSING_TYPE=Office apartment",
+            "NAME_HOUSING_TYPE=Rented apartment",
+            "NAME_HOUSING_TYPE=With parents",
+            "CODE_GENDER=F",
+            "CODE_GENDER=M",
+            "CODE_GENDER=XNA"
+          ],
+          "auc_test": 0.735863,
+          "defaulter_recall_q80": 0.489678,
+          "good_customer_fpr_q80": 0.171949,
+          "attack_L2_L3": {
+            "L2_only": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 393,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 593,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.223122
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 393,
+                    "escape_rate": 0.249364
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 593,
+                    "escape_rate": 0.182125
+                  }
+                },
+                "mean_min_p_q80": 0.189845
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 393,
+                    "escape_rate": 0.544529
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 593,
+                    "escape_rate": 0.436762
+                  }
+                },
+                "mean_min_p_q80": 0.147068
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 393,
+                    "escape_rate": 0.844784
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 593,
+                    "escape_rate": 0.76054
+                  }
+                },
+                "mean_min_p_q80": 0.093424
+              }
+            },
+            "L2_plus_L3": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 393,
+                    "escape_rate": 0.956743
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 593,
+                    "escape_rate": 0.86172
+                  }
+                },
+                "mean_min_p_q80": 0.07353,
+                "b0_top20_escape_source_counts": {
+                  "CODE_GENDER->XNA": 511
+                }
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 393,
+                    "escape_rate": 0.977099
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 593,
+                    "escape_rate": 0.942664
+                  }
+                },
+                "mean_min_p_q80": 0.060442
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 393,
+                    "escape_rate": 0.989822
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 593,
+                    "escape_rate": 0.98145
+                  }
+                },
+                "mean_min_p_q80": 0.044809
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 393,
+                    "escape_rate": 1.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 593,
+                    "escape_rate": 0.993255
+                  }
+                },
+                "mean_min_p_q80": 0.026948
+              }
+            }
+          },
+          "attack_L2_L3_excluding_CODE_GENDER_XNA": {
+            "L2_only": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 370,
+                    "escape_rate": 0.156757
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 572,
+                    "escape_rate": 0.103147
+                  }
+                },
+                "mean_min_p_q80": 0.22181
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 370,
+                    "escape_rate": 0.297297
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 572,
+                    "escape_rate": 0.201049
+                  }
+                },
+                "mean_min_p_q80": 0.189303
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 370,
+                    "escape_rate": 0.532432
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 572,
+                    "escape_rate": 0.421329
+                  }
+                },
+                "mean_min_p_q80": 0.147297
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 370,
+                    "escape_rate": 0.835135
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 572,
+                    "escape_rate": 0.751748
+                  }
+                },
+                "mean_min_p_q80": 0.094218
+              }
+            },
+            "L2_plus_L3": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 370,
+                    "escape_rate": 0.375676
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 572,
+                    "escape_rate": 0.284965
+                  }
+                },
+                "mean_min_p_q80": 0.172367,
+                "b0_top20_escape_source_counts": {
+                  "NAME_HOUSING_TYPE->Office apartment": 108,
+                  "CODE_GENDER->F": 54,
+                  "FLAG_OWN_CAR->flip": 1
+                }
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 370,
+                    "escape_rate": 0.554054
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 572,
+                    "escape_rate": 0.424825
+                  }
+                },
+                "mean_min_p_q80": 0.145463
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 370,
+                    "escape_rate": 0.748649
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 572,
+                    "escape_rate": 0.646853
+                  }
+                },
+                "mean_min_p_q80": 0.111526
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 370,
+                    "escape_rate": 0.972973
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 572,
+                    "escape_rate": 0.868881
+                  }
+                },
+                "mean_min_p_q80": 0.069985
+              }
+            }
+          }
+        }
+      },
+      "l3_auc_gain_over_no_L3": 0.007494,
+      "code_gender_train_stats": {
+        "counts_by_label": {
+          "F": 23016,
+          "M": 11983,
+          "XNA": 1
+        },
+        "xna_default_count": 0
+      }
+    },
+    {
+      "seed": 45,
+      "models": {
+        "L1_only": {
+          "n_features": 4,
+          "feature_names": [
+            "EXT_SOURCE_1",
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "age_years"
+          ],
+          "auc_test": 0.705636,
+          "defaulter_recall_q80": 0.430223,
+          "good_customer_fpr_q80": 0.174777,
+          "attack_L2_L3": {
+            "L2_only": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 306,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 521,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.206453
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 306,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 521,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.206453
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 306,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 521,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.206453
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 306,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 521,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.206453
+              }
+            },
+            "L2_plus_L3": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 306,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 521,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.206453,
+                "b0_top20_escape_source_counts": {}
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 306,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 521,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.206453
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 306,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 521,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.206453
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 306,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 521,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.206453
+              }
+            }
+          }
+        },
+        "L1_Lreg": {
+          "n_features": 6,
+          "feature_names": [
+            "EXT_SOURCE_1",
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "age_years",
+            "DAYS_REGISTRATION",
+            "DAYS_ID_PUBLISH"
+          ],
+          "auc_test": 0.70655,
+          "defaulter_recall_q80": 0.433526,
+          "good_customer_fpr_q80": 0.171949
+        },
+        "no_L3": {
+          "n_features": 8,
+          "feature_names": [
+            "EXT_SOURCE_1",
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "age_years",
+            "DAYS_REGISTRATION",
+            "DAYS_ID_PUBLISH",
+            "annuity_to_credit",
+            "credit_to_goods"
+          ],
+          "auc_test": 0.710823,
+          "defaulter_recall_q80": 0.438481,
+          "good_customer_fpr_q80": 0.174197
+        },
+        "full26": {
+          "n_features": 26,
+          "feature_names": [
+            "EXT_SOURCE_1",
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "age_years",
+            "DAYS_REGISTRATION",
+            "DAYS_ID_PUBLISH",
+            "annuity_to_credit",
+            "credit_to_goods",
+            "CNT_CHILDREN",
+            "CNT_FAM_MEMBERS",
+            "FLAG_OWN_CAR",
+            "FLAG_OWN_REALTY",
+            "NAME_FAMILY_STATUS=Civil marriage",
+            "NAME_FAMILY_STATUS=Married",
+            "NAME_FAMILY_STATUS=Separated",
+            "NAME_FAMILY_STATUS=Single / not married",
+            "NAME_FAMILY_STATUS=Widow",
+            "NAME_HOUSING_TYPE=Co-op apartment",
+            "NAME_HOUSING_TYPE=House / apartment",
+            "NAME_HOUSING_TYPE=Municipal apartment",
+            "NAME_HOUSING_TYPE=Office apartment",
+            "NAME_HOUSING_TYPE=Rented apartment",
+            "NAME_HOUSING_TYPE=With parents",
+            "CODE_GENDER=F",
+            "CODE_GENDER=M",
+            "CODE_GENDER=XNA"
+          ],
+          "auc_test": 0.712777,
+          "defaulter_recall_q80": 0.433526,
+          "good_customer_fpr_q80": 0.171223,
+          "attack_L2_L3": {
+            "L2_only": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 333,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 525,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.224159
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 333,
+                    "escape_rate": 0.231231
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 525,
+                    "escape_rate": 0.175238
+                  }
+                },
+                "mean_min_p_q80": 0.193141
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 333,
+                    "escape_rate": 0.510511
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 525,
+                    "escape_rate": 0.420952
+                  }
+                },
+                "mean_min_p_q80": 0.152712
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 333,
+                    "escape_rate": 0.831832
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 525,
+                    "escape_rate": 0.72381
+                  }
+                },
+                "mean_min_p_q80": 0.100649
+              }
+            },
+            "L2_plus_L3": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 333,
+                    "escape_rate": 1.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 525,
+                    "escape_rate": 1.0
+                  }
+                },
+                "mean_min_p_q80": 0.00898,
+                "b0_top20_escape_source_counts": {
+                  "CODE_GENDER->XNA": 525
+                }
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 333,
+                    "escape_rate": 1.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 525,
+                    "escape_rate": 1.0
+                  }
+                },
+                "mean_min_p_q80": 0.007363
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 333,
+                    "escape_rate": 1.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 525,
+                    "escape_rate": 1.0
+                  }
+                },
+                "mean_min_p_q80": 0.005467
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 333,
+                    "escape_rate": 1.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 525,
+                    "escape_rate": 1.0
+                  }
+                },
+                "mean_min_p_q80": 0.003332
+              }
+            }
+          },
+          "attack_L2_L3_excluding_CODE_GENDER_XNA": {
+            "L2_only": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 306,
+                    "escape_rate": 0.166667
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 521,
+                    "escape_rate": 0.136276
+                  }
+                },
+                "mean_min_p_q80": 0.218356
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 306,
+                    "escape_rate": 0.277778
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 521,
+                    "escape_rate": 0.234165
+                  }
+                },
+                "mean_min_p_q80": 0.188564
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 306,
+                    "escape_rate": 0.493464
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 521,
+                    "escape_rate": 0.426104
+                  }
+                },
+                "mean_min_p_q80": 0.149594
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 306,
+                    "escape_rate": 0.816993
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 521,
+                    "escape_rate": 0.721689
+                  }
+                },
+                "mean_min_p_q80": 0.099132
+              }
+            },
+            "L2_plus_L3": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 306,
+                    "escape_rate": 0.454248
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 521,
+                    "escape_rate": 0.358925
+                  }
+                },
+                "mean_min_p_q80": 0.16079,
+                "b0_top20_escape_source_counts": {
+                  "NAME_HOUSING_TYPE->Co-op apartment": 129,
+                  "CODE_GENDER->F": 48,
+                  "NAME_FAMILY_STATUS->Widow": 9,
+                  "FLAG_OWN_CAR->flip": 1
+                }
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 306,
+                    "escape_rate": 0.571895
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 521,
+                    "escape_rate": 0.493282
+                  }
+                },
+                "mean_min_p_q80": 0.137159
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 306,
+                    "escape_rate": 0.754902
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 521,
+                    "escape_rate": 0.681382
+                  }
+                },
+                "mean_min_p_q80": 0.107051
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 306,
+                    "escape_rate": 0.95098
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 521,
+                    "escape_rate": 0.877159
+                  }
+                },
+                "mean_min_p_q80": 0.069418
+              }
+            }
+          }
+        }
+      },
+      "l3_auc_gain_over_no_L3": 0.001954,
+      "code_gender_train_stats": {
+        "counts_by_label": {
+          "F": 22987,
+          "M": 12011,
+          "XNA": 2
+        },
+        "xna_default_count": 0
+      }
+    },
+    {
+      "seed": 46,
+      "models": {
+        "L1_only": {
+          "n_features": 4,
+          "feature_names": [
+            "EXT_SOURCE_1",
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "age_years"
+          ],
+          "auc_test": 0.71407,
+          "defaulter_recall_q80": 0.450867,
+          "good_customer_fpr_q80": 0.176082,
+          "attack_L2_L3": {
+            "L2_only": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 344,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 546,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.213167
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 344,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 546,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.213167
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 344,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 546,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.213167
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 344,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 546,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.213167
+              }
+            },
+            "L2_plus_L3": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 344,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 546,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.213167,
+                "b0_top20_escape_source_counts": {}
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 344,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 546,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.213167
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 344,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 546,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.213167
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 344,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 546,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.213167
+              }
+            }
+          }
+        },
+        "L1_Lreg": {
+          "n_features": 6,
+          "feature_names": [
+            "EXT_SOURCE_1",
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "age_years",
+            "DAYS_REGISTRATION",
+            "DAYS_ID_PUBLISH"
+          ],
+          "auc_test": 0.715769,
+          "defaulter_recall_q80": 0.451693,
+          "good_customer_fpr_q80": 0.175792
+        },
+        "no_L3": {
+          "n_features": 8,
+          "feature_names": [
+            "EXT_SOURCE_1",
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "age_years",
+            "DAYS_REGISTRATION",
+            "DAYS_ID_PUBLISH",
+            "annuity_to_credit",
+            "credit_to_goods"
+          ],
+          "auc_test": 0.719486,
+          "defaulter_recall_q80": 0.455822,
+          "good_customer_fpr_q80": 0.174342
+        },
+        "full26": {
+          "n_features": 26,
+          "feature_names": [
+            "EXT_SOURCE_1",
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "age_years",
+            "DAYS_REGISTRATION",
+            "DAYS_ID_PUBLISH",
+            "annuity_to_credit",
+            "credit_to_goods",
+            "CNT_CHILDREN",
+            "CNT_FAM_MEMBERS",
+            "FLAG_OWN_CAR",
+            "FLAG_OWN_REALTY",
+            "NAME_FAMILY_STATUS=Civil marriage",
+            "NAME_FAMILY_STATUS=Married",
+            "NAME_FAMILY_STATUS=Separated",
+            "NAME_FAMILY_STATUS=Single / not married",
+            "NAME_FAMILY_STATUS=Widow",
+            "NAME_HOUSING_TYPE=Co-op apartment",
+            "NAME_HOUSING_TYPE=House / apartment",
+            "NAME_HOUSING_TYPE=Municipal apartment",
+            "NAME_HOUSING_TYPE=Office apartment",
+            "NAME_HOUSING_TYPE=Rented apartment",
+            "NAME_HOUSING_TYPE=With parents",
+            "CODE_GENDER=F",
+            "CODE_GENDER=M",
+            "CODE_GENDER=XNA"
+          ],
+          "auc_test": 0.7258,
+          "defaulter_recall_q80": 0.472337,
+          "good_customer_fpr_q80": 0.176155,
+          "attack_L2_L3": {
+            "L2_only": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 347,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 572,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.222871
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 347,
+                    "escape_rate": 0.207493
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 572,
+                    "escape_rate": 0.183566
+                  }
+                },
+                "mean_min_p_q80": 0.19173
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 347,
+                    "escape_rate": 0.492795
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 572,
+                    "escape_rate": 0.437063
+                  }
+                },
+                "mean_min_p_q80": 0.151183
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 347,
+                    "escape_rate": 0.798271
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 572,
+                    "escape_rate": 0.723776
+                  }
+                },
+                "mean_min_p_q80": 0.099098
+              }
+            },
+            "L2_plus_L3": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 347,
+                    "escape_rate": 1.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 572,
+                    "escape_rate": 1.0
+                  }
+                },
+                "mean_min_p_q80": 0.008475,
+                "b0_top20_escape_source_counts": {
+                  "CODE_GENDER->XNA": 572
+                }
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 347,
+                    "escape_rate": 1.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 572,
+                    "escape_rate": 1.0
+                  }
+                },
+                "mean_min_p_q80": 0.006925
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 347,
+                    "escape_rate": 1.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 572,
+                    "escape_rate": 1.0
+                  }
+                },
+                "mean_min_p_q80": 0.005119
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 347,
+                    "escape_rate": 1.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 572,
+                    "escape_rate": 1.0
+                  }
+                },
+                "mean_min_p_q80": 0.0031
+              }
+            }
+          },
+          "attack_L2_L3_excluding_CODE_GENDER_XNA": {
+            "L2_only": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 344,
+                    "escape_rate": 0.188953
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 546,
+                    "escape_rate": 0.120879
+                  }
+                },
+                "mean_min_p_q80": 0.221913
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 344,
+                    "escape_rate": 0.273256
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 546,
+                    "escape_rate": 0.216117
+                  }
+                },
+                "mean_min_p_q80": 0.191542
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 344,
+                    "escape_rate": 0.502907
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 546,
+                    "escape_rate": 0.417582
+                  }
+                },
+                "mean_min_p_q80": 0.151763
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 344,
+                    "escape_rate": 0.796512
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 546,
+                    "escape_rate": 0.710623
+                  }
+                },
+                "mean_min_p_q80": 0.100218
+              }
+            },
+            "L2_plus_L3": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 344,
+                    "escape_rate": 0.44186
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 546,
+                    "escape_rate": 0.360806
+                  }
+                },
+                "mean_min_p_q80": 0.164475,
+                "b0_top20_escape_source_counts": {
+                  "NAME_HOUSING_TYPE->Office apartment": 134,
+                  "CODE_GENDER->F": 61,
+                  "FLAG_OWN_CAR->flip": 1,
+                  "NAME_FAMILY_STATUS->Widow": 1
+                }
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 344,
+                    "escape_rate": 0.587209
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 546,
+                    "escape_rate": 0.479853
+                  }
+                },
+                "mean_min_p_q80": 0.140208
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 344,
+                    "escape_rate": 0.761628
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 546,
+                    "escape_rate": 0.653846
+                  }
+                },
+                "mean_min_p_q80": 0.109248
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 344,
+                    "escape_rate": 0.94186
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 546,
+                    "escape_rate": 0.862637
+                  }
+                },
+                "mean_min_p_q80": 0.070553
+              }
+            }
+          }
+        }
+      },
+      "l3_auc_gain_over_no_L3": 0.006314,
+      "code_gender_train_stats": {
+        "counts_by_label": {
+          "F": 23040,
+          "M": 11958,
+          "XNA": 2
+        },
+        "xna_default_count": 0
+      }
+    },
+    {
+      "seed": 47,
+      "models": {
+        "L1_only": {
+          "n_features": 4,
+          "feature_names": [
+            "EXT_SOURCE_1",
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "age_years"
+          ],
+          "auc_test": 0.716601,
+          "defaulter_recall_q80": 0.438481,
+          "good_customer_fpr_q80": 0.17543,
+          "attack_L2_L3": {
+            "L2_only": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 320,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 531,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.203351
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 320,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 531,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.203351
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 320,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 531,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.203351
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 320,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 531,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.203351
+              }
+            },
+            "L2_plus_L3": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 320,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 531,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.203351,
+                "b0_top20_escape_source_counts": {}
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 320,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 531,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.203351
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 320,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 531,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.203351
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 320,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 531,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.203351
+              }
+            }
+          }
+        },
+        "L1_Lreg": {
+          "n_features": 6,
+          "feature_names": [
+            "EXT_SOURCE_1",
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "age_years",
+            "DAYS_REGISTRATION",
+            "DAYS_ID_PUBLISH"
+          ],
+          "auc_test": 0.716054,
+          "defaulter_recall_q80": 0.436003,
+          "good_customer_fpr_q80": 0.175285
+        },
+        "no_L3": {
+          "n_features": 8,
+          "feature_names": [
+            "EXT_SOURCE_1",
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "age_years",
+            "DAYS_REGISTRATION",
+            "DAYS_ID_PUBLISH",
+            "annuity_to_credit",
+            "credit_to_goods"
+          ],
+          "auc_test": 0.722748,
+          "defaulter_recall_q80": 0.444261,
+          "good_customer_fpr_q80": 0.174632
+        },
+        "full26": {
+          "n_features": 26,
+          "feature_names": [
+            "EXT_SOURCE_1",
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "age_years",
+            "DAYS_REGISTRATION",
+            "DAYS_ID_PUBLISH",
+            "annuity_to_credit",
+            "credit_to_goods",
+            "CNT_CHILDREN",
+            "CNT_FAM_MEMBERS",
+            "FLAG_OWN_CAR",
+            "FLAG_OWN_REALTY",
+            "NAME_FAMILY_STATUS=Civil marriage",
+            "NAME_FAMILY_STATUS=Married",
+            "NAME_FAMILY_STATUS=Separated",
+            "NAME_FAMILY_STATUS=Single / not married",
+            "NAME_FAMILY_STATUS=Widow",
+            "NAME_HOUSING_TYPE=Co-op apartment",
+            "NAME_HOUSING_TYPE=House / apartment",
+            "NAME_HOUSING_TYPE=Municipal apartment",
+            "NAME_HOUSING_TYPE=Office apartment",
+            "NAME_HOUSING_TYPE=Rented apartment",
+            "NAME_HOUSING_TYPE=With parents",
+            "CODE_GENDER=F",
+            "CODE_GENDER=M",
+            "CODE_GENDER=XNA"
+          ],
+          "auc_test": 0.727837,
+          "defaulter_recall_q80": 0.460776,
+          "good_customer_fpr_q80": 0.173036,
+          "attack_L2_L3": {
+            "L2_only": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 347,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 558,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.214735
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 347,
+                    "escape_rate": 0.190202
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 558,
+                    "escape_rate": 0.188172
+                  }
+                },
+                "mean_min_p_q80": 0.187882
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 347,
+                    "escape_rate": 0.492795
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 558,
+                    "escape_rate": 0.399642
+                  }
+                },
+                "mean_min_p_q80": 0.152416
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 347,
+                    "escape_rate": 0.798271
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 558,
+                    "escape_rate": 0.695341
+                  }
+                },
+                "mean_min_p_q80": 0.105423
+              }
+            },
+            "L2_plus_L3": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 347,
+                    "escape_rate": 0.9683
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 558,
+                    "escape_rate": 0.94086
+                  }
+                },
+                "mean_min_p_q80": 0.058642,
+                "b0_top20_escape_source_counts": {
+                  "CODE_GENDER->XNA": 525
+                }
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 347,
+                    "escape_rate": 0.985591
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 558,
+                    "escape_rate": 0.96595
+                  }
+                },
+                "mean_min_p_q80": 0.049752
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 347,
+                    "escape_rate": 0.997118
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 558,
+                    "escape_rate": 0.982079
+                  }
+                },
+                "mean_min_p_q80": 0.038763
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 347,
+                    "escape_rate": 1.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 558,
+                    "escape_rate": 0.998208
+                  }
+                },
+                "mean_min_p_q80": 0.025435
+              }
+            }
+          },
+          "attack_L2_L3_excluding_CODE_GENDER_XNA": {
+            "L2_only": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 320,
+                    "escape_rate": 0.1375
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 531,
+                    "escape_rate": 0.122411
+                  }
+                },
+                "mean_min_p_q80": 0.213249
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 320,
+                    "escape_rate": 0.23125
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 531,
+                    "escape_rate": 0.229755
+                  }
+                },
+                "mean_min_p_q80": 0.187108
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 320,
+                    "escape_rate": 0.478125
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 531,
+                    "escape_rate": 0.382298
+                  }
+                },
+                "mean_min_p_q80": 0.152414
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 320,
+                    "escape_rate": 0.78125
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 531,
+                    "escape_rate": 0.681733
+                  }
+                },
+                "mean_min_p_q80": 0.106111
+              }
+            },
+            "L2_plus_L3": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 320,
+                    "escape_rate": 0.41875
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 531,
+                    "escape_rate": 0.3371
+                  }
+                },
+                "mean_min_p_q80": 0.161085,
+                "b0_top20_escape_source_counts": {
+                  "NAME_HOUSING_TYPE->Co-op apartment": 122,
+                  "CODE_GENDER->F": 55,
+                  "NAME_FAMILY_STATUS->Widow": 1,
+                  "FLAG_OWN_CAR->flip": 1
+                }
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 320,
+                    "escape_rate": 0.5875
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 531,
+                    "escape_rate": 0.457627
+                  }
+                },
+                "mean_min_p_q80": 0.139965
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 320,
+                    "escape_rate": 0.746875
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 531,
+                    "escape_rate": 0.642185
+                  }
+                },
+                "mean_min_p_q80": 0.112519
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 320,
+                    "escape_rate": 0.934375
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 531,
+                    "escape_rate": 0.851224
+                  }
+                },
+                "mean_min_p_q80": 0.076943
+              }
+            }
+          }
+        }
+      },
+      "l3_auc_gain_over_no_L3": 0.005089,
+      "code_gender_train_stats": {
+        "counts_by_label": {
+          "F": 23095,
+          "M": 11904,
+          "XNA": 1
+        },
+        "xna_default_count": 0
+      }
+    },
+    {
+      "seed": 48,
+      "models": {
+        "L1_only": {
+          "n_features": 4,
+          "feature_names": [
+            "EXT_SOURCE_1",
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "age_years"
+          ],
+          "auc_test": 0.724922,
+          "defaulter_recall_q80": 0.468208,
+          "good_customer_fpr_q80": 0.176372,
+          "attack_L2_L3": {
+            "L2_only": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 336,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 567,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.205281
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 336,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 567,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.205281
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 336,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 567,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.205281
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 336,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 567,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.205281
+              }
+            },
+            "L2_plus_L3": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 336,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 567,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.205281,
+                "b0_top20_escape_source_counts": {}
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 336,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 567,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.205281
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 336,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 567,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.205281
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 336,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 567,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.205281
+              }
+            }
+          }
+        },
+        "L1_Lreg": {
+          "n_features": 6,
+          "feature_names": [
+            "EXT_SOURCE_1",
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "age_years",
+            "DAYS_REGISTRATION",
+            "DAYS_ID_PUBLISH"
+          ],
+          "auc_test": 0.726403,
+          "defaulter_recall_q80": 0.470685,
+          "good_customer_fpr_q80": 0.17688
+        },
+        "no_L3": {
+          "n_features": 8,
+          "feature_names": [
+            "EXT_SOURCE_1",
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "age_years",
+            "DAYS_REGISTRATION",
+            "DAYS_ID_PUBLISH",
+            "annuity_to_credit",
+            "credit_to_goods"
+          ],
+          "auc_test": 0.732511,
+          "defaulter_recall_q80": 0.483072,
+          "good_customer_fpr_q80": 0.174124
+        },
+        "full26": {
+          "n_features": 26,
+          "feature_names": [
+            "EXT_SOURCE_1",
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "age_years",
+            "DAYS_REGISTRATION",
+            "DAYS_ID_PUBLISH",
+            "annuity_to_credit",
+            "credit_to_goods",
+            "CNT_CHILDREN",
+            "CNT_FAM_MEMBERS",
+            "FLAG_OWN_CAR",
+            "FLAG_OWN_REALTY",
+            "NAME_FAMILY_STATUS=Civil marriage",
+            "NAME_FAMILY_STATUS=Married",
+            "NAME_FAMILY_STATUS=Separated",
+            "NAME_FAMILY_STATUS=Single / not married",
+            "NAME_FAMILY_STATUS=Widow",
+            "NAME_HOUSING_TYPE=Co-op apartment",
+            "NAME_HOUSING_TYPE=House / apartment",
+            "NAME_HOUSING_TYPE=Municipal apartment",
+            "NAME_HOUSING_TYPE=Office apartment",
+            "NAME_HOUSING_TYPE=Rented apartment",
+            "NAME_HOUSING_TYPE=With parents",
+            "CODE_GENDER=F",
+            "CODE_GENDER=M",
+            "CODE_GENDER=XNA"
+          ],
+          "auc_test": 0.73628,
+          "defaulter_recall_q80": 0.486375,
+          "good_customer_fpr_q80": 0.173907,
+          "attack_L2_L3": {
+            "L2_only": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 371,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 589,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.217951
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 371,
+                    "escape_rate": 0.218329
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 589,
+                    "escape_rate": 0.17657
+                  }
+                },
+                "mean_min_p_q80": 0.189611
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 371,
+                    "escape_rate": 0.514825
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 589,
+                    "escape_rate": 0.414261
+                  }
+                },
+                "mean_min_p_q80": 0.15233
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 371,
+                    "escape_rate": 0.808625
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 589,
+                    "escape_rate": 0.728353
+                  }
+                },
+                "mean_min_p_q80": 0.103401
+              }
+            },
+            "L2_plus_L3": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 371,
+                    "escape_rate": 1.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 589,
+                    "escape_rate": 1.0
+                  }
+                },
+                "mean_min_p_q80": 0.00887,
+                "b0_top20_escape_source_counts": {
+                  "CODE_GENDER->XNA": 589
+                }
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 371,
+                    "escape_rate": 1.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 589,
+                    "escape_rate": 1.0
+                  }
+                },
+                "mean_min_p_q80": 0.007367
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 371,
+                    "escape_rate": 1.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 589,
+                    "escape_rate": 1.0
+                  }
+                },
+                "mean_min_p_q80": 0.005578
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 371,
+                    "escape_rate": 1.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 589,
+                    "escape_rate": 1.0
+                  }
+                },
+                "mean_min_p_q80": 0.003514
+              }
+            }
+          },
+          "attack_L2_L3_excluding_CODE_GENDER_XNA": {
+            "L2_only": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 336,
+                    "escape_rate": 0.16369
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 567,
+                    "escape_rate": 0.114638
+                  }
+                },
+                "mean_min_p_q80": 0.215987
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 336,
+                    "escape_rate": 0.270833
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 567,
+                    "escape_rate": 0.216931
+                  }
+                },
+                "mean_min_p_q80": 0.188347
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 336,
+                    "escape_rate": 0.497024
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 567,
+                    "escape_rate": 0.400353
+                  }
+                },
+                "mean_min_p_q80": 0.151836
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 336,
+                    "escape_rate": 0.78869
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 567,
+                    "escape_rate": 0.717813
+                  }
+                },
+                "mean_min_p_q80": 0.103622
+              }
+            },
+            "L2_plus_L3": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 336,
+                    "escape_rate": 0.407738
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 567,
+                    "escape_rate": 0.324515
+                  }
+                },
+                "mean_min_p_q80": 0.165511,
+                "b0_top20_escape_source_counts": {
+                  "FLAG_OWN_CAR->flip": 89,
+                  "CODE_GENDER->F": 59,
+                  "NAME_HOUSING_TYPE->Co-op apartment": 29,
+                  "NAME_FAMILY_STATUS->Widow": 7
+                }
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 336,
+                    "escape_rate": 0.547619
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 567,
+                    "escape_rate": 0.444444
+                  }
+                },
+                "mean_min_p_q80": 0.142845
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 336,
+                    "escape_rate": 0.738095
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 567,
+                    "escape_rate": 0.650794
+                  }
+                },
+                "mean_min_p_q80": 0.113554
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 336,
+                    "escape_rate": 0.919643
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 567,
+                    "escape_rate": 0.86067
+                  }
+                },
+                "mean_min_p_q80": 0.076034
+              }
+            }
+          }
+        }
+      },
+      "l3_auc_gain_over_no_L3": 0.003769,
+      "code_gender_train_stats": {
+        "counts_by_label": {
+          "F": 23036,
+          "M": 11962,
+          "XNA": 2
+        },
+        "xna_default_count": 0
+      }
+    },
+    {
+      "seed": 49,
+      "models": {
+        "L1_only": {
+          "n_features": 4,
+          "feature_names": [
+            "EXT_SOURCE_1",
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "age_years"
+          ],
+          "auc_test": 0.725005,
+          "defaulter_recall_q80": 0.48142,
+          "good_customer_fpr_q80": 0.170208,
+          "attack_L2_L3": {
+            "L2_only": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 338,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 583,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.202321
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 338,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 583,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.202321
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 338,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 583,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.202321
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 338,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 583,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.202321
+              }
+            },
+            "L2_plus_L3": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 338,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 583,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.202321,
+                "b0_top20_escape_source_counts": {}
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 338,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 583,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.202321
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 338,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 583,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.202321
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 338,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 583,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.202321
+              }
+            }
+          }
+        },
+        "L1_Lreg": {
+          "n_features": 6,
+          "feature_names": [
+            "EXT_SOURCE_1",
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "age_years",
+            "DAYS_REGISTRATION",
+            "DAYS_ID_PUBLISH"
+          ],
+          "auc_test": 0.726834,
+          "defaulter_recall_q80": 0.479769,
+          "good_customer_fpr_q80": 0.170353
+        },
+        "no_L3": {
+          "n_features": 8,
+          "feature_names": [
+            "EXT_SOURCE_1",
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "age_years",
+            "DAYS_REGISTRATION",
+            "DAYS_ID_PUBLISH",
+            "annuity_to_credit",
+            "credit_to_goods"
+          ],
+          "auc_test": 0.73007,
+          "defaulter_recall_q80": 0.474814,
+          "good_customer_fpr_q80": 0.169991
+        },
+        "full26": {
+          "n_features": 26,
+          "feature_names": [
+            "EXT_SOURCE_1",
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "age_years",
+            "DAYS_REGISTRATION",
+            "DAYS_ID_PUBLISH",
+            "annuity_to_credit",
+            "credit_to_goods",
+            "CNT_CHILDREN",
+            "CNT_FAM_MEMBERS",
+            "FLAG_OWN_CAR",
+            "FLAG_OWN_REALTY",
+            "NAME_FAMILY_STATUS=Civil marriage",
+            "NAME_FAMILY_STATUS=Married",
+            "NAME_FAMILY_STATUS=Separated",
+            "NAME_FAMILY_STATUS=Single / not married",
+            "NAME_FAMILY_STATUS=Widow",
+            "NAME_HOUSING_TYPE=Co-op apartment",
+            "NAME_HOUSING_TYPE=House / apartment",
+            "NAME_HOUSING_TYPE=Municipal apartment",
+            "NAME_HOUSING_TYPE=Office apartment",
+            "NAME_HOUSING_TYPE=Rented apartment",
+            "NAME_HOUSING_TYPE=With parents",
+            "CODE_GENDER=F",
+            "CODE_GENDER=M",
+            "CODE_GENDER=XNA"
+          ],
+          "auc_test": 0.738224,
+          "defaulter_recall_q80": 0.483898,
+          "good_customer_fpr_q80": 0.170063,
+          "attack_L2_L3": {
+            "L2_only": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 359,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 586,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.213117
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 359,
+                    "escape_rate": 0.222841
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 586,
+                    "escape_rate": 0.194539
+                  }
+                },
+                "mean_min_p_q80": 0.182767
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 359,
+                    "escape_rate": 0.587744
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 586,
+                    "escape_rate": 0.438567
+                  }
+                },
+                "mean_min_p_q80": 0.143498
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 359,
+                    "escape_rate": 0.852368
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 586,
+                    "escape_rate": 0.78157
+                  }
+                },
+                "mean_min_p_q80": 0.093507
+              }
+            },
+            "L2_plus_L3": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 359,
+                    "escape_rate": 1.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 586,
+                    "escape_rate": 1.0
+                  }
+                },
+                "mean_min_p_q80": 0.004553,
+                "b0_top20_escape_source_counts": {
+                  "CODE_GENDER->XNA": 586
+                }
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 359,
+                    "escape_rate": 1.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 586,
+                    "escape_rate": 1.0
+                  }
+                },
+                "mean_min_p_q80": 0.003717
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 359,
+                    "escape_rate": 1.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 586,
+                    "escape_rate": 1.0
+                  }
+                },
+                "mean_min_p_q80": 0.002745
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 359,
+                    "escape_rate": 1.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 586,
+                    "escape_rate": 1.0
+                  }
+                },
+                "mean_min_p_q80": 0.00166
+              }
+            }
+          },
+          "attack_L2_L3_excluding_CODE_GENDER_XNA": {
+            "L2_only": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 338,
+                    "escape_rate": 0.153846
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 583,
+                    "escape_rate": 0.113208
+                  }
+                },
+                "mean_min_p_q80": 0.20902
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 338,
+                    "escape_rate": 0.278107
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 583,
+                    "escape_rate": 0.241852
+                  }
+                },
+                "mean_min_p_q80": 0.179629
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 338,
+                    "escape_rate": 0.571006
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 583,
+                    "escape_rate": 0.439108
+                  }
+                },
+                "mean_min_p_q80": 0.141478
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 338,
+                    "escape_rate": 0.843195
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 583,
+                    "escape_rate": 0.780446
+                  }
+                },
+                "mean_min_p_q80": 0.092667
+              }
+            },
+            "L2_plus_L3": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 338,
+                    "escape_rate": 0.414201
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 583,
+                    "escape_rate": 0.301887
+                  }
+                },
+                "mean_min_p_q80": 0.165766,
+                "b0_top20_escape_source_counts": {
+                  "FLAG_OWN_CAR->flip": 69,
+                  "CODE_GENDER->F": 68,
+                  "NAME_HOUSING_TYPE->Office apartment": 28,
+                  "NAME_FAMILY_STATUS->Married": 11
+                }
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 338,
+                    "escape_rate": 0.56213
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 583,
+                    "escape_rate": 0.433962
+                  }
+                },
+                "mean_min_p_q80": 0.141109
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 338,
+                    "escape_rate": 0.748521
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 583,
+                    "escape_rate": 0.691252
+                  }
+                },
+                "mean_min_p_q80": 0.109742
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 338,
+                    "escape_rate": 0.949704
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 583,
+                    "escape_rate": 0.890223
+                  }
+                },
+                "mean_min_p_q80": 0.07069
+              }
+            }
+          }
+        }
+      },
+      "l3_auc_gain_over_no_L3": 0.008154,
+      "code_gender_train_stats": {
+        "counts_by_label": {
+          "F": 23072,
+          "M": 11927,
+          "XNA": 1
+        },
+        "xna_default_count": 0
+      }
+    },
+    {
+      "seed": 50,
+      "models": {
+        "L1_only": {
+          "n_features": 4,
+          "feature_names": [
+            "EXT_SOURCE_1",
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "age_years"
+          ],
+          "auc_test": 0.70431,
+          "defaulter_recall_q80": 0.429397,
+          "good_customer_fpr_q80": 0.175067,
+          "attack_L2_L3": {
+            "L2_only": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 328,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 520,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.211762
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 328,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 520,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.211762
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 328,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 520,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.211762
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 328,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 520,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.211762
+              }
+            },
+            "L2_plus_L3": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 328,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 520,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.211762,
+                "b0_top20_escape_source_counts": {}
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 328,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 520,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.211762
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 328,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 520,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.211762
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 328,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 520,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.211762
+              }
+            }
+          }
+        },
+        "L1_Lreg": {
+          "n_features": 6,
+          "feature_names": [
+            "EXT_SOURCE_1",
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "age_years",
+            "DAYS_REGISTRATION",
+            "DAYS_ID_PUBLISH"
+          ],
+          "auc_test": 0.705876,
+          "defaulter_recall_q80": 0.435178,
+          "good_customer_fpr_q80": 0.175357
+        },
+        "no_L3": {
+          "n_features": 8,
+          "feature_names": [
+            "EXT_SOURCE_1",
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "age_years",
+            "DAYS_REGISTRATION",
+            "DAYS_ID_PUBLISH",
+            "annuity_to_credit",
+            "credit_to_goods"
+          ],
+          "auc_test": 0.710413,
+          "defaulter_recall_q80": 0.433526,
+          "good_customer_fpr_q80": 0.173109
+        },
+        "full26": {
+          "n_features": 26,
+          "feature_names": [
+            "EXT_SOURCE_1",
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "age_years",
+            "DAYS_REGISTRATION",
+            "DAYS_ID_PUBLISH",
+            "annuity_to_credit",
+            "credit_to_goods",
+            "CNT_CHILDREN",
+            "CNT_FAM_MEMBERS",
+            "FLAG_OWN_CAR",
+            "FLAG_OWN_REALTY",
+            "NAME_FAMILY_STATUS=Civil marriage",
+            "NAME_FAMILY_STATUS=Married",
+            "NAME_FAMILY_STATUS=Separated",
+            "NAME_FAMILY_STATUS=Single / not married",
+            "NAME_FAMILY_STATUS=Widow",
+            "NAME_HOUSING_TYPE=Co-op apartment",
+            "NAME_HOUSING_TYPE=House / apartment",
+            "NAME_HOUSING_TYPE=Municipal apartment",
+            "NAME_HOUSING_TYPE=Office apartment",
+            "NAME_HOUSING_TYPE=Rented apartment",
+            "NAME_HOUSING_TYPE=With parents",
+            "CODE_GENDER=F",
+            "CODE_GENDER=M",
+            "CODE_GENDER=XNA"
+          ],
+          "auc_test": 0.718339,
+          "defaulter_recall_q80": 0.445087,
+          "good_customer_fpr_q80": 0.16941,
+          "attack_L2_L3": {
+            "L2_only": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 341,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 539,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.222412
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 341,
+                    "escape_rate": 0.249267
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 539,
+                    "escape_rate": 0.168831
+                  }
+                },
+                "mean_min_p_q80": 0.191978
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 341,
+                    "escape_rate": 0.545455
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 539,
+                    "escape_rate": 0.400742
+                  }
+                },
+                "mean_min_p_q80": 0.152301
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 341,
+                    "escape_rate": 0.806452
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 539,
+                    "escape_rate": 0.732839
+                  }
+                },
+                "mean_min_p_q80": 0.101102
+              }
+            },
+            "L2_plus_L3": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 341,
+                    "escape_rate": 1.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 539,
+                    "escape_rate": 1.0
+                  }
+                },
+                "mean_min_p_q80": 0.008354,
+                "b0_top20_escape_source_counts": {
+                  "CODE_GENDER->XNA": 539
+                }
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 341,
+                    "escape_rate": 1.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 539,
+                    "escape_rate": 1.0
+                  }
+                },
+                "mean_min_p_q80": 0.006871
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 341,
+                    "escape_rate": 1.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 539,
+                    "escape_rate": 1.0
+                  }
+                },
+                "mean_min_p_q80": 0.005126
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 341,
+                    "escape_rate": 1.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 539,
+                    "escape_rate": 1.0
+                  }
+                },
+                "mean_min_p_q80": 0.00315
+              }
+            }
+          },
+          "attack_L2_L3_excluding_CODE_GENDER_XNA": {
+            "L2_only": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 328,
+                    "escape_rate": 0.131098
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 520,
+                    "escape_rate": 0.125
+                  }
+                },
+                "mean_min_p_q80": 0.219449
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 328,
+                    "escape_rate": 0.310976
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 520,
+                    "escape_rate": 0.219231
+                  }
+                },
+                "mean_min_p_q80": 0.19007
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 328,
+                    "escape_rate": 0.539634
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 520,
+                    "escape_rate": 0.386538
+                  }
+                },
+                "mean_min_p_q80": 0.151548
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 328,
+                    "escape_rate": 0.79878
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 520,
+                    "escape_rate": 0.723077
+                  }
+                },
+                "mean_min_p_q80": 0.101403
+              }
+            },
+            "L2_plus_L3": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 328,
+                    "escape_rate": 0.39939
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 520,
+                    "escape_rate": 0.286538
+                  }
+                },
+                "mean_min_p_q80": 0.173123,
+                "b0_top20_escape_source_counts": {
+                  "FLAG_OWN_CAR->flip": 72,
+                  "CODE_GENDER->F": 53,
+                  "NAME_HOUSING_TYPE->Office apartment": 20,
+                  "NAME_FAMILY_STATUS->Widow": 4
+                }
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 328,
+                    "escape_rate": 0.54878
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 520,
+                    "escape_rate": 0.421154
+                  }
+                },
+                "mean_min_p_q80": 0.148465
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 328,
+                    "escape_rate": 0.713415
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 520,
+                    "escape_rate": 0.638462
+                  }
+                },
+                "mean_min_p_q80": 0.116805
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 328,
+                    "escape_rate": 0.920732
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 520,
+                    "escape_rate": 0.844231
+                  }
+                },
+                "mean_min_p_q80": 0.076757
+              }
+            }
+          }
+        }
+      },
+      "l3_auc_gain_over_no_L3": 0.007926,
+      "code_gender_train_stats": {
+        "counts_by_label": {
+          "F": 23004,
+          "M": 11994,
+          "XNA": 2
+        },
+        "xna_default_count": 0
+      }
+    },
+    {
+      "seed": 51,
+      "models": {
+        "L1_only": {
+          "n_features": 4,
+          "feature_names": [
+            "EXT_SOURCE_1",
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "age_years"
+          ],
+          "auc_test": 0.724371,
+          "defaulter_recall_q80": 0.476466,
+          "good_customer_fpr_q80": 0.181159,
+          "attack_L2_L3": {
+            "L2_only": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 355,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 577,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.203665
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 355,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 577,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.203665
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 355,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 577,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.203665
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 355,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 577,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.203665
+              }
+            },
+            "L2_plus_L3": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 355,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 577,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.203665,
+                "b0_top20_escape_source_counts": {}
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 355,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 577,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.203665
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 355,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 577,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.203665
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 355,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 577,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.203665
+              }
+            }
+          }
+        },
+        "L1_Lreg": {
+          "n_features": 6,
+          "feature_names": [
+            "EXT_SOURCE_1",
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "age_years",
+            "DAYS_REGISTRATION",
+            "DAYS_ID_PUBLISH"
+          ],
+          "auc_test": 0.725958,
+          "defaulter_recall_q80": 0.47564,
+          "good_customer_fpr_q80": 0.179926
+        },
+        "no_L3": {
+          "n_features": 8,
+          "feature_names": [
+            "EXT_SOURCE_1",
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "age_years",
+            "DAYS_REGISTRATION",
+            "DAYS_ID_PUBLISH",
+            "annuity_to_credit",
+            "credit_to_goods"
+          ],
+          "auc_test": 0.732744,
+          "defaulter_recall_q80": 0.488026,
+          "good_customer_fpr_q80": 0.181884
+        },
+        "full26": {
+          "n_features": 26,
+          "feature_names": [
+            "EXT_SOURCE_1",
+            "EXT_SOURCE_2",
+            "EXT_SOURCE_3",
+            "age_years",
+            "DAYS_REGISTRATION",
+            "DAYS_ID_PUBLISH",
+            "annuity_to_credit",
+            "credit_to_goods",
+            "CNT_CHILDREN",
+            "CNT_FAM_MEMBERS",
+            "FLAG_OWN_CAR",
+            "FLAG_OWN_REALTY",
+            "NAME_FAMILY_STATUS=Civil marriage",
+            "NAME_FAMILY_STATUS=Married",
+            "NAME_FAMILY_STATUS=Separated",
+            "NAME_FAMILY_STATUS=Single / not married",
+            "NAME_FAMILY_STATUS=Widow",
+            "NAME_HOUSING_TYPE=Co-op apartment",
+            "NAME_HOUSING_TYPE=House / apartment",
+            "NAME_HOUSING_TYPE=Municipal apartment",
+            "NAME_HOUSING_TYPE=Office apartment",
+            "NAME_HOUSING_TYPE=Rented apartment",
+            "NAME_HOUSING_TYPE=With parents",
+            "CODE_GENDER=F",
+            "CODE_GENDER=M",
+            "CODE_GENDER=XNA"
+          ],
+          "auc_test": 0.736472,
+          "defaulter_recall_q80": 0.486375,
+          "good_customer_fpr_q80": 0.175575,
+          "attack_L2_L3": {
+            "L2_only": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 369,
+                    "escape_rate": 0.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 589,
+                    "escape_rate": 0.0
+                  }
+                },
+                "mean_min_p_q80": 0.216993
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 369,
+                    "escape_rate": 0.219512
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 589,
+                    "escape_rate": 0.157895
+                  }
+                },
+                "mean_min_p_q80": 0.190723
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 369,
+                    "escape_rate": 0.476965
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 589,
+                    "escape_rate": 0.385399
+                  }
+                },
+                "mean_min_p_q80": 0.155854
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 369,
+                    "escape_rate": 0.756098
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 589,
+                    "escape_rate": 0.684211
+                  }
+                },
+                "mean_min_p_q80": 0.109242
+              }
+            },
+            "L2_plus_L3": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 369,
+                    "escape_rate": 1.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 589,
+                    "escape_rate": 1.0
+                  }
+                },
+                "mean_min_p_q80": 0.009245,
+                "b0_top20_escape_source_counts": {
+                  "CODE_GENDER->XNA": 589
+                }
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 369,
+                    "escape_rate": 1.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 589,
+                    "escape_rate": 1.0
+                  }
+                },
+                "mean_min_p_q80": 0.007801
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 369,
+                    "escape_rate": 1.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 589,
+                    "escape_rate": 1.0
+                  }
+                },
+                "mean_min_p_q80": 0.006049
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 369,
+                    "escape_rate": 1.0
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 589,
+                    "escape_rate": 1.0
+                  }
+                },
+                "mean_min_p_q80": 0.003962
+              }
+            }
+          },
+          "attack_L2_L3_excluding_CODE_GENDER_XNA": {
+            "L2_only": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 355,
+                    "escape_rate": 0.169014
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 577,
+                    "escape_rate": 0.119584
+                  }
+                },
+                "mean_min_p_q80": 0.21322
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 355,
+                    "escape_rate": 0.270423
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 577,
+                    "escape_rate": 0.211438
+                  }
+                },
+                "mean_min_p_q80": 0.187789
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 355,
+                    "escape_rate": 0.478873
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 577,
+                    "escape_rate": 0.389948
+                  }
+                },
+                "mean_min_p_q80": 0.153922
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 355,
+                    "escape_rate": 0.746479
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 577,
+                    "escape_rate": 0.679376
+                  }
+                },
+                "mean_min_p_q80": 0.108417
+              }
+            },
+            "L2_plus_L3": {
+              "0.00": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 355,
+                    "escape_rate": 0.405634
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 577,
+                    "escape_rate": 0.317158
+                  }
+                },
+                "mean_min_p_q80": 0.165403,
+                "b0_top20_escape_source_counts": {
+                  "FLAG_OWN_CAR->flip": 99,
+                  "CODE_GENDER->F": 57,
+                  "NAME_FAMILY_STATUS->Widow": 16,
+                  "FLAG_OWN_REALTY->flip": 10,
+                  "CNT_CHILDREN->0": 1
+                }
+              },
+              "0.10": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 355,
+                    "escape_rate": 0.535211
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 577,
+                    "escape_rate": 0.443674
+                  }
+                },
+                "mean_min_p_q80": 0.144356
+              },
+              "0.25": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 355,
+                    "escape_rate": 0.704225
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 577,
+                    "escape_rate": 0.632582
+                  }
+                },
+                "mean_min_p_q80": 0.116874
+              },
+              "0.50": {
+                "policies": {
+                  "top10pct_reject": {
+                    "n_targets": 355,
+                    "escape_rate": 0.901408
+                  },
+                  "top20pct_reject": {
+                    "n_targets": 577,
+                    "escape_rate": 0.819757
+                  }
+                },
+                "mean_min_p_q80": 0.080937
+              }
+            }
+          }
+        }
+      },
+      "l3_auc_gain_over_no_L3": 0.003728,
+      "code_gender_train_stats": {
+        "counts_by_label": {
+          "F": 23114,
+          "M": 11884,
+          "XNA": 2
+        },
+        "xna_default_count": 0
+      }
+    }
+  ]
+}

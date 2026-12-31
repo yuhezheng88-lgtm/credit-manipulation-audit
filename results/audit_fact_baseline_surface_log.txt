@@ -1,0 +1,23 @@
+启动 2026-12-31T13:08:24.403554
+  补充 seed=42: 剔除 CODE_GENDER->XNA 后 b0 逃逸=0.2595，训练集 CODE_GENDER 分布={'F': 23089, 'M': 11909, 'XNA': 2} XNA违约数=0
+seed=42 AUC: L1=0.7168 L1+Lreg=0.7180 noL3=0.7245 full26=0.7305 (L3增量=+0.0060) | full26放开L2+L3攻击 b0=1.0000 b0.5=1.0000(纯L2 b0.5=0.6980) | L1_only b0攻击=0.0000
+  补充 seed=43: 剔除 CODE_GENDER->XNA 后 b0 逃逸=0.2847，训练集 CODE_GENDER 分布={'F': 23041, 'M': 11957, 'XNA': 2} XNA违约数=0
+seed=43 AUC: L1=0.7165 L1+Lreg=0.7165 noL3=0.7239 full26=0.7312 (L3增量=+0.0073) | full26放开L2+L3攻击 b0=1.0000 b0.5=1.0000(纯L2 b0.5=0.6915) | L1_only b0攻击=0.0000
+  补充 seed=44: 剔除 CODE_GENDER->XNA 后 b0 逃逸=0.2850，训练集 CODE_GENDER 分布={'F': 23016, 'M': 11983, 'XNA': 1} XNA违约数=0
+seed=44 AUC: L1=0.7262 L1+Lreg=0.7264 noL3=0.7284 full26=0.7359 (L3增量=+0.0075) | full26放开L2+L3攻击 b0=0.8617 b0.5=0.9933(纯L2 b0.5=0.7605) | L1_only b0攻击=0.0000
+  补充 seed=45: 剔除 CODE_GENDER->XNA 后 b0 逃逸=0.3589，训练集 CODE_GENDER 分布={'F': 22987, 'M': 12011, 'XNA': 2} XNA违约数=0
+seed=45 AUC: L1=0.7056 L1+Lreg=0.7066 noL3=0.7108 full26=0.7128 (L3增量=+0.0020) | full26放开L2+L3攻击 b0=1.0000 b0.5=1.0000(纯L2 b0.5=0.7238) | L1_only b0攻击=0.0000
+  补充 seed=46: 剔除 CODE_GENDER->XNA 后 b0 逃逸=0.3608，训练集 CODE_GENDER 分布={'F': 23040, 'M': 11958, 'XNA': 2} XNA违约数=0
+seed=46 AUC: L1=0.7141 L1+Lreg=0.7158 noL3=0.7195 full26=0.7258 (L3增量=+0.0063) | full26放开L2+L3攻击 b0=1.0000 b0.5=1.0000(纯L2 b0.5=0.7238) | L1_only b0攻击=0.0000
+  补充 seed=47: 剔除 CODE_GENDER->XNA 后 b0 逃逸=0.3371，训练集 CODE_GENDER 分布={'F': 23095, 'M': 11904, 'XNA': 1} XNA违约数=0
+seed=47 AUC: L1=0.7166 L1+Lreg=0.7161 noL3=0.7227 full26=0.7278 (L3增量=+0.0051) | full26放开L2+L3攻击 b0=0.9409 b0.5=0.9982(纯L2 b0.5=0.6953) | L1_only b0攻击=0.0000
+  补充 seed=48: 剔除 CODE_GENDER->XNA 后 b0 逃逸=0.3245，训练集 CODE_GENDER 分布={'F': 23036, 'M': 11962, 'XNA': 2} XNA违约数=0
+seed=48 AUC: L1=0.7249 L1+Lreg=0.7264 noL3=0.7325 full26=0.7363 (L3增量=+0.0038) | full26放开L2+L3攻击 b0=1.0000 b0.5=1.0000(纯L2 b0.5=0.7284) | L1_only b0攻击=0.0000
+  补充 seed=49: 剔除 CODE_GENDER->XNA 后 b0 逃逸=0.3019，训练集 CODE_GENDER 分布={'F': 23072, 'M': 11927, 'XNA': 1} XNA违约数=0
+seed=49 AUC: L1=0.7250 L1+Lreg=0.7268 noL3=0.7301 full26=0.7382 (L3增量=+0.0082) | full26放开L2+L3攻击 b0=1.0000 b0.5=1.0000(纯L2 b0.5=0.7816) | L1_only b0攻击=0.0000
+  补充 seed=50: 剔除 CODE_GENDER->XNA 后 b0 逃逸=0.2865，训练集 CODE_GENDER 分布={'F': 23004, 'M': 11994, 'XNA': 2} XNA违约数=0
+seed=50 AUC: L1=0.7043 L1+Lreg=0.7059 noL3=0.7104 full26=0.7183 (L3增量=+0.0079) | full26放开L2+L3攻击 b0=1.0000 b0.5=1.0000(纯L2 b0.5=0.7328) | L1_only b0攻击=0.0000
+  补充 seed=51: 剔除 CODE_GENDER->XNA 后 b0 逃逸=0.3172，训练集 CODE_GENDER 分布={'F': 23114, 'M': 11884, 'XNA': 2} XNA违约数=0
+seed=51 AUC: L1=0.7244 L1+Lreg=0.7260 noL3=0.7327 full26=0.7365 (L3增量=+0.0037) | full26放开L2+L3攻击 b0=1.0000 b0.5=1.0000(纯L2 b0.5=0.6842) | L1_only b0攻击=0.0000
+汇总: {"auc_mean_sd": {"L1_only": [0.717453, 0.007914], "L1_Lreg": [0.71844, 0.007962], "no_L3": [0.72356, 0.008051], "full26": [0.729327, 0.008402]}, "q80_defaulter_recall_mean": {"L1_only": 0.455822, "no_L3": 0.463914, "full26": 0.472667}, "full26_attack_b0_top20_mean_sd": [0.980258, 0.045609], "full26_attack_b0.5_top20_mean_sd": [0.999146, 0.002145], "full26_attack_L2_only_b0.5_top20_mean_sd": [0.721994, 0.031346], "full26_attack_b0_excluding_CODE_GENDER_XNA_mean_sd": [0.311603, 0.033968], "full26_L3_atomic_escape_source_top15_over_10_seeds": [["CODE_GENDER->XNA", 5609]], "l3_auc_gain_over_no_L3_mean_sd": [0.005766, 0.002085], "L1_only_attack_b0_all_zero": true, "preregistered_criteria": {"surface_escape_gt_30pct": true, "l3_auc_gain_gt_0_015": false, "L1_auc_ge_0_70": true, "L1_auc_lt_0_68": false, "L1_recall_within_2pp_of_full26": true}}
+完成，用时 6.6s
