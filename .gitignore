@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 原始公开数据不入库（166MB 超 GitHub 单文件上限），由 download_home_credit.py 重建并强校验 SHA256
+data/*.csv
+data/*.parquet
+data/*.zip
+data/*.part
+
+# 结果 JSON 与实验运行日志属于证据链，必须随仓库提交
+!results/*.log
+!results/*.txt

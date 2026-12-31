@@ -1,0 +1,13 @@
+# experiments_v2 复现实验锁定依赖（不替代根目录 requirements.txt）
+# 实测环境：Python 3.14.0 (Windows 64-bit, CPython)
+numpy==2.5.5
+pandas==3.1.1
+scikit-learn==1.9.1
+xgboost==3.4.1
+scipy==1.18.1
+joblib==1.6.0
+threadpoolctl==3.8.0
+python-dateutil==4.0.0
+liac-arff==2.5.0
+python-calamine==0.9.1
+requests==2.34.2
