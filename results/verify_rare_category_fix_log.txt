@@ -1,0 +1,12 @@
+启动 2026-12-31T12:28:51.242496，稀有阈值占比=0.01
+seed=42 完成，用时 2.3s
+seed=43 完成，用时 2.3s
+seed=44 完成，用时 2.3s
+seed=45 完成，用时 2.2s
+seed=46 完成，用时 2.2s
+seed=47 完成，用时 2.2s
+seed=48 完成，用时 2.3s
+seed=49 完成，用时 2.4s
+seed=50 完成，用时 2.2s
+seed=51 完成，用时 2.3s
+全部完成，总用时 23.2s -> D:\Users\25893\Documents\Trae-CN\temp_20261231_01\credit-manipulation-audit\results\results_rare_category_fix.json

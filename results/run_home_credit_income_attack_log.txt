@@ -1,0 +1,15 @@
+启动时间: 2026-12-31T12:26:20.637159
+Python=3.14.0 numpy=2.5.5 pandas=3.1.1 sklearn=1.9.1 xgboost=3.4.1
+原始文件 SHA256=52e96b895b1112e1c853f670e58372719c8441c5ed1c57ac2f7fad559d784f5f, 数据字典 SHA256=eef7665398228a80f7367c9258220c5fbe1038f3f54094244f354d54e2d4fb03
+全量统计: {"full_rows": 307511, "full_unique_sk_id": 307511, "full_target_mean": 0.080729, "days_employed_365243_count": 55374, "org_type_xna_count": 55374, "sentinel_and_xna_overlap_count": 55374, "income_max": 117000000.0, "income_q999": 900000.0, "income_median": 147150.0}
+seed=42 完成，用时 15.7s
+seed=43 完成，用时 14.5s
+seed=44 完成，用时 15.7s
+seed=45 完成，用时 13.7s
+seed=46 完成，用时 17.9s
+seed=47 完成，用时 14.3s
+seed=48 完成，用时 13.9s
+seed=49 完成，用时 14.0s
+seed=50 完成，用时 13.5s
+seed=51 完成，用时 14.6s
+全部完成，总用时 148.7s，输出 D:\Users\25893\Documents\Trae-CN\temp_20261231_01\credit-manipulation-audit\results\results_home_credit_income_attack.json
