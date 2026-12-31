@@ -42,9 +42,44 @@ def sha256_file(path):
     return h.hexdigest()
 
 
+EXTERNAL_FILES = {
+    'bureau.csv': {
+        'expected_sha256': '9d799143423f280720cf51c1bfbbab2a0422da8ff2763335bb30bf43155494f7',
+        'expected_bytes': 170016717,
+        'urls': [
+            'https://huggingface.co/datasets/Rohanerk/home-credit-default-risk/resolve/main/bureau.csv',
+            'https://huggingface.co/datasets/minhSpaceX/home_credit/resolve/main/bureau.csv',
+        ],
+    },
+    'previous_application.csv': {
+        'expected_sha256': '5046cd657ee04df2eaa6dc8308ae86be6b3b1763674a3f63574886a2f2896505',
+        'expected_bytes': 404973293,
+        'urls': [
+            'https://huggingface.co/datasets/Rohanerk/home-credit-default-risk/resolve/main/previous_application.csv',
+            'https://huggingface.co/datasets/minhSpaceX/home_credit/resolve/main/previous_application.csv',
+        ],
+    },
+}
+
+
+def _open_url(url):
+    """优先直连，失败后回退到环境代理或本机 127.0.0.1:7897 代理。"""
+    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+    try:
+        return urllib.request.build_opener(urllib.request.ProxyHandler({})).open(req, timeout=20)
+    except Exception as e:
+        proxy = os.environ.get('HTTPS_PROXY') or os.environ.get('https_proxy') or 'http://127.0.0.1:7897'
+        print(f"  直连失败({type(e).__name__})，尝试代理 {proxy} ...", flush=True)
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({'http': proxy, 'https': proxy}))
+        return opener.open(req, timeout=180)
+
+
 def main():
     os.makedirs(DATA_DIR, exist_ok=True)
-    for name, meta in FILES.items():
+    files = dict(FILES)
+    if '--external' in sys.argv:
+        files.update(EXTERNAL_FILES)
+    for name, meta in files.items():
         dst = os.path.join(DATA_DIR, name)
         if os.path.exists(dst) and sha256_file(dst) == meta['expected_sha256']:
             print(f"[OK] 已存在且哈希一致: {name}")
@@ -52,13 +87,18 @@ def main():
         for url in meta['urls']:
             print(f"下载 {url} ...", flush=True)
             tmp = dst + '.part'
-            req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
-            with urllib.request.urlopen(req, timeout=120) as r, open(tmp, 'wb') as w:
-                while True:
-                    chunk = r.read(1024 * 1024)
-                    if not chunk:
-                        break
-                    w.write(chunk)
+            try:
+                with _open_url(url) as r, open(tmp, 'wb') as w:
+                    while True:
+                        chunk = r.read(1024 * 1024)
+                        if not chunk:
+                            break
+                        w.write(chunk)
+            except Exception as e:
+                if os.path.exists(tmp):
+                    os.remove(tmp)
+                print(f"[WARN] 下载异常，尝试下一镜像: {type(e).__name__}: {e}", flush=True)
+                continue
             h = sha256_file(tmp)
             size = os.path.getsize(tmp)
             if h == meta['expected_sha256'] and size == meta['expected_bytes']:

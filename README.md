@@ -235,6 +235,75 @@
 2. **第 6 节的 AUC 归因反而得到澄清**：L3 增量仅 0.0058，没有撑起基线精度；真正稳健的支撑点是仅用 **L1（`EXT_SOURCE_1/2/3` + `age_years`）** 的极简模型——AUC **0.7175**（≥0.70 判据通过，且远高于 0.68 警戒线）、q80 违约召回 **45.58%**（与 full26 差 1.68pp，≤2pp 判据通过），且在 L2+L3 全攻击面下 b=0 逃逸严格为 **0.0**（10 种子全部验证）。
 3. **收敛后的硬结论与下一步真实约束**：在这套公开数据里，**只有“外部机构产生的信用记录分 + 证件年龄”这类不由申请人本次表单定义的字段，才能在结构上对表单声明操纵免疫**；任何留在自动打分里的表单自声明哑变量（哪怕看起来普遍如性别，只要数据里混入极低频哨兵码）和契约派生比率，都必须先经过**稀有值/哨兵码清理、参考组约束、以及明确的预算攻击测试**才能谈安全性。下一步若要继续推进，核心矛盾已不再是特征筛选，而是 L1 的两个业务问题：(i) `EXT_SOURCE_*` 缺失与单源依赖（3 个外部评分 + 年龄不足以覆盖所有薄征信客群），(ii) `EXT_SOURCE_*` 自身作为第三方模型评分的可操纵性与验证。对应到公开数据的验证方向是引入 `bureau` / `previous_application` 等多源历史行为记录做交叉冗余，并对 L1 特征本身做缺失模式与敏感性压力测试。
 
+## 8. 外部征信数据源验证：引入 `bureau` 与 `previous_application` 做独立交叉冗余
+
+第 7 节证明仅靠 `EXT_SOURCE` + 年龄的 4 列模型虽能挡住表单操纵，但极度依赖外部信用评分单源。本节下载并核验 Home Credit 官方原始关系表 `bureau.csv`（其他信贷机构的信贷历史）与 `previous_application.csv`（该客户在本机构的历史申请与审批结果），构造**不含任何申请表单自声明字段**的交叉冗余模型，并直接测试“单一外部数据源被做高/洗白，乃至多源同时被攻破”时的表现（`validate_bureau_prev_redundancy.py`）。
+
+### 8.1 数据真实性、哈希与覆盖核验
+
+- 两文件均从 HuggingFace 两个独立公开镜像拉取，两个镜像仓库 LFS 的 SHA256（`oid`）经 API 核对逐位一致，本地文件再次强校验通过：
+  - `bureau.csv`：170,016,717 字节，SHA256 = `9d799143423f280720cf51c1bfbbab2a0422da8ff2763335bb30bf43155494f7`。
+  - `previous_application.csv`：404,973,293 字节，SHA256 = `5046cd657ee04df2eaa6dc8308ae86be6b3b1763674a3f63574886a2f2896505`。
+  - 原始 CSV 不入 Git（`data/*.csv` 已忽略），用 `python download_home_credit.py --external` 一键重建并强校验。
+- **关联覆盖率（固定 50,000 分层子样本，`SK_ID_CURR` 唯一）**：`bureau` 覆盖 **85.47%**（42,735 客户，子样本内共 239,095 条历史信贷记录）；`previous_application` 覆盖 **94.67%**（47,333 客户）。
+- **时间泄漏检查**：`previous_application` 只取 `DAYS_DECISION <= 0` 的记录，实读过滤后最大值为 **-2**（所有历史决策严格早于当前申请）；`bureau` 的 `DAYS_CREDIT` 实读全部为负值。聚合特征均为确定性行级汇总（不使用标签拟合），中位数填补与标准化仅在训练折拟合。
+
+### 8.2 模型特征边界（零表单自声明、零独热列）
+
+- `M_ext_only`（4 列）：`age_years` + `EXT_SOURCE_1/2/3`（与第 7 节 L1 完全一致，AUC 逐位复现 0.7175）。
+- `M_bureau_only` / `M_prevapp_only`：`age_years` + 单张关系表聚合（分别 15 列 / 13 列聚合指标：征信信贷笔数、Active/Bad debt/Sold 笔数、最大与平均逾期天数、逾期与严重逾期(>30天)笔数、逾期金额与债务/信贷比、月供合计、最近征信信贷距今天数等；以及历史申请次数、被拒/取消/通过率、最近一次是否被拒、历史批贷/申请比、平均申请/批贷金额、历史期限等，另含显式 `has_record` 覆盖标志）。
+- `M_L1_bureau` / `M_L1_prevapp` / `M_cross_all`：分别把 L1 与 bureau 聚合、prevapp 聚合、以及全部 31 列（1 年龄 + 3 外部评分 + 15 bureau + 12 行为比率/计数聚合类指标）组合。所有模型统一 `StandardScaler + LR(C=1.0)`，10 种子 42–51。
+
+### 8.3 独立区分力与 AUC（预注册 H1 检验：部分通过）
+
+| 模型 | 特征数 | 测试 AUC（均值 ± SD） | q80 拒贷违约召回 |
+|---|---:|---:|---:|
+| `M_ext_only`（仅外部信用分 + 年龄） | 4 | 0.7175 ± 0.0079 | 45.58% |
+| `M_bureau_only`（年龄 + bureau 聚合） | 16 | 0.6345 ± 0.0059 | 35.30% |
+| `M_prevapp_only`（年龄 + prevapp 聚合） | 14 | 0.6307 ± 0.0056 | 34.99% |
+| `M_L1_bureau`（L1 + bureau 聚合） | 19 | 0.7256 ± 0.0077 | 46.17% |
+| `M_L1_prevapp`（L1 + prevapp 聚合） | 17 | 0.7276 ± 0.0079 | 46.85% |
+| **`M_cross_all`（31 列全交叉，零表单自报）** | **31** | **0.7344 ± 0.0076** | **48.32%** |
+
+预注册判读：
+- **AUC 增益判据通过**：`M_cross_all` 比 `M_ext_only` 提升 **+0.0169**（≥0.015 预设线），且超过了含表单自报项的第 6 节 26 特征基线（0.7293）——**不用任何可表单虚报的字段，仅靠外部信用记录与历史申请行为记录交叉，就能拿到比全表单模型更高的 AUC 和违约召回**。
+- **单表独立替代判据未通过**：`M_bureau_only`（0.6345）与 `M_prevapp_only`（0.6307）均低于预设的 0.66 警戒线。说明**原始明细记录的简单手工聚合，其单表区分力明显弱于外部征信机构综合评分 `EXT_SOURCE`**；历史明细表适合做增量与交叉兜底，不能单独替代综合信用分。
+
+### 8.4 单源与多源受攻击下的逃逸矩阵（预注册 H2 检验：未达 10pp 预设线，呈现非对称保护）
+
+逃逸率分母为各模型在**未受攻击时**按自身训练 q0.80 拒贷线拦截的真实违约目标（`y=1` 且原预测被拒）。各场景施加在测试集输入上：
+- `S1` / `S2`：所有非缺失 `EXT_SOURCE_1/2/3` 被抬高 `+0.05` / `+0.10`（截断到 [0,1]），模拟外部信用分被做高（注：`EXT_SOURCE` 取值实测在 0–1 区间，与 TARGET 相关系数约 -0.16~-0.17）。
+- `S3`：将 `EXT_SOURCE_2` 低于训练集 30% 分位的测试样本值替换为训练集中位数，模拟**隐藏低分记录触发缺失填补兜底**。
+- `S4` / `S5`：bureau 逾期相关字段被洗白清零 / prevapp 被拒历史被洗白清零（`p_refuse_rate=0` 且最近一次被拒置 0）。
+- `S6`：`EXT_SOURCE` 抬高 +0.10、bureau 逾期洗白、prevapp 被拒洗白**三路同时发生**。
+
+| 模型 | S1 EXT+0.05 | S2 EXT+0.10 | S3 隐藏低分 EXT2 | S4 bureau 洗白 | S5 prevapp 洗白 | S6 三路同时攻破 |
+|---|---:|---:|---:|---:|---:|---:|
+| `M_ext_only` | 26.22% | **47.48%** | **51.92%** | 0.0% | 0.0% | 47.48% |
+| `M_bureau_only` | **0.0%** | **0.0%** | **0.0%** | **3.89%** | 0.0% | 3.89% |
+| `M_prevapp_only` | **0.0%** | **0.0%** | **0.0%** | 0.0% | **59.87%** | 59.87% |
+| `M_L1_bureau` | 21.52% | 41.70% | 51.30% | 1.11% | 0.0% | 42.47% |
+| `M_L1_prevapp` | 23.76% | 43.43% | 47.60% | 0.0% | 19.18% | 59.64% |
+| **`M_cross_all`** | **20.64%** | **39.89%** | **45.29%** | **0.93%** | **14.82%** | **52.76%** |
+
+（自检通过：不含 `EXT_SOURCE` 的 `M_bureau_only` 和 `M_prevapp_only` 在所有仅作用于外部信用分的 S1/S2/S3 场景下逃逸率全部严格为 0.0%。）
+
+预注册判读与机理（标准化系数分块 L2 范数占比）：
+
+| 模型 | EXT 系数块占比 | 年龄块 | bureau 块 | prevapp 块 |
+|---|---:|---:|---:|---:|
+| `M_ext_only` | 91.30% | 8.70% | 0% | 0% |
+| `M_L1_bureau` | 61.04% | 4.93% | 34.03% | 0% |
+| `M_L1_prevapp` | 59.51% | 7.04% | 0% | 33.45% |
+| `M_cross_all` | **46.61%** | 4.62% | 25.23% | 23.54% |
+
+1. **预注册 H2 未通过（必须如实记录）**：在 `S2`（EXT 抬高 +0.10）下，`M_cross_all` 逃逸为 **39.89%**，比 `M_ext_only`（47.48%）仅低 **7.59 个百分点**，未达到我们跑前写定的 ≥10pp 判据；`S3` 隐藏低分 EXT2 场景也只从 51.92% 降到 45.29%。
+2. **原因很直白——线性模型仍把近一半权重押在最强的 `EXT_SOURCE` 上**：加入 bureau 与 prevapp 后，模型确实把独立历史块拿到了合计约 **48.8%** 的系数权重（bureau 25.2% + prevapp 23.5%），但 `EXT_SOURCE` 作为信噪比最高的综合分仍占 **46.6%**。当攻击直接针对 `EXT_SOURCE` 做高时，这 46.6% 的权重依然能推动约四成被拒违约者过线。
+3. **交叉冗余呈现清晰的“非对称保护”**：
+   - 对 **bureau 或 prevapp 历史记录本身被洗白**的攻击，交叉冗余效果非常显著：如果只用 prevapp 聚合做单源模型，`S5` 洗白一次就逃逸 **59.87%**；L1+prevapp 两源是 **19.18%**；而加入 bureau 与 EXT 三路冗余后降到 **14.82%**，bureau 洗白逃逸仅 **0.93%**。独立来源越多，单洗白某一类历史记录越难打穿模型。
+   - 对 **`EXT_SOURCE` 外部综合分被做高/隐藏低分**，冗余只能“削弱”不能“根除”，且削弱幅度有限（7.6pp）。当三路同时被攻破（`S6`）时，`M_cross_all` 逃逸达到 **52.76%**——交叉冗余抬高的是攻击成本（需同时操纵多个独立渠道），绝非绝对免疫。
+4. **对本项目的工程启示**：想要同时抵抗 `EXT_SOURCE` 单源失真，光靠“把更多特征塞进普通 LR”不够——普通 LR 会自适应地把权重重新集中到信噪比最高的列上。下一步若继续优化，应测试**对主导外部评分块的 log-odds 影响做显式上限约束**或**在训练集中注入外部评分扰动的对抗样本增强**（迫使模型把权重分配给更难同时操纵的历史逾期与履约记录），并用同一套逃逸矩阵验证。
+
 ## 独立复现验证
 
 本仓库代码曾在与老项目完全隔离的新目录中从零执行 `download_home_credit.py` 重新下载数据并跑完 10 种子主实验，与原环境结果的 `summary_mean_sd` 及逐种子非耗时字段比对**差异为 0（逐位一致）**。所有正式运行均禁用 `.pyc` 字节码缓存（`-B` 与 `PYTHONDONTWRITEBYTECODE=1`）。
@@ -246,6 +315,7 @@
 ```bash
 pip install -r requirements-lock.txt
 python download_home_credit.py
+python download_home_credit.py --external
 python run_home_credit_income_attack.py
 python verify_rare_category_fix.py
 python evaluate_adaptive_defense.py
@@ -253,12 +323,13 @@ python compare_woe_and_onehot_sensitivity.py
 python audit_categorical_sensitivity.py
 python verify_unverified_zero_credit.py
 python audit_fact_baseline_surface.py
+python validate_bureau_prev_redundancy.py
 ```
 
 （Windows 下正式跑脚本建议前置 `$env:PYTHONDONTWRITEBYTECODE="1"` 并使用 `py -3.14 -B`，与本文所有正式实验运行方式一致。）
 
 - 原始 CSV（约 166MB）下载到 `data/`，已被 `.gitignore` 排除，不入 Git。
-- 结果 JSON 与运行日志输出到 `results/`，随仓库提交以便核验（每个实验结果对应包含它的 Git commit）：`results_home_credit_income_attack.json`（主实验）、`results_rare_category_fix.json`（稀有类别修复机制对比）、`results_adaptive_defense.json`（人工识别率与自适应攻击防线对比）、`results_woe_sensitivity.json`（第 5 节 WOE 编码对照与静态失配审计）、`results_unverified_zero_credit.json`（第 6 节未核验自报零信用权重三步验证）、`results_fact_baseline_surface.json`（第 7 节豁免字段攻击面审计与分层归因）。`v0.1.0` 之前的三份结果冻结在 tag `v0.1.0` 对应的提交 `bcaa0e5` 中。
+- 结果 JSON 与运行日志输出到 `results/`，随仓库提交以便核验（每个实验结果对应包含它的 Git commit）：`results_home_credit_income_attack.json`（主实验）、`results_rare_category_fix.json`（稀有类别修复机制对比）、`results_adaptive_defense.json`（人工识别率与自适应攻击防线对比）、`results_woe_sensitivity.json`（第 5 节 WOE 编码对照与静态失配审计）、`results_unverified_zero_credit.json`（第 6 节未核验自报零信用权重三步验证）、`results_fact_baseline_surface.json`（第 7 节豁免字段攻击面审计与分层归因）、`results_bureau_prev_redundancy.json`（第 8 节 bureau/previous_application 交叉冗余验证）。`v0.1.0` 之前的三份结果冻结在 tag `v0.1.0` 对应的提交 `bcaa0e5` 中。
 
 ## 尚未验证的假设与局限
 
